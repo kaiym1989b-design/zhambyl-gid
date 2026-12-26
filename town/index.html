@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Ұзынағаш 3D</title>
+<meta name="claude:search" content="Ұзынағаш ауылының интерактивті 3D картасы: нақты ғимарат контурлары, көшелер мен тау бедері. Көрініс айналдырылады, тәулік уақыты ауысады, дрон ұшуы бар, нысанға өз видеоңызды қосуға болады. Interactive 3D town map with day-night slider and drone flight.">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#13212c;--soft:#566570;--paper:#fff;--line:#dde3e7;--go:#e33d1c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:#9cc6e4;color:var(--ink);font:16px/1.45 Onest,system-ui,sans-serif}
+button,label.btn{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid #1378d1;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+header{position:fixed;left:20px;top:16px;color:#fff;pointer-events:none;text-shadow:0 1px 14px #0a1c2c99,0 1px 2px #0a1c2c88}
+h1{margin:0;font-size:clamp(34px,6vw,60px);line-height:1;font-weight:800;letter-spacing:-.03em}
+header p{margin:6px 0 0;font-size:15px;font-weight:500}
+#load{position:fixed;left:20px;right:20px;top:42%;max-width:340px;color:#fff;font-weight:700;text-shadow:0 1px 6px #0a1c2c88}
+#load i{display:block;height:6px;border-radius:3px;margin-top:10px;background:#ffffff55;overflow:hidden}
+#load i b{display:block;height:100%;width:4%;background:#fff}
+#hud{position:fixed;right:20px;top:20px;background:var(--go);color:#fff;border-radius:8px;padding:8px 12px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+</style>
+<canvas id="view" aria-label="Ұзынағаштың 3D көрінісі"></canvas>
+<header><h1>Ұзынағаш</h1><p id="sub">8 168 ғимарат, 129 орын, нақты жер бедері</p></header>
+<div id="hud" hidden></div>
+<div id="load" role="status"><span id="msg">Ауыл құрылып жатыр</span><i><b id="bar"></b></i></div>
+<style>
+#pins{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#pins button{position:absolute;left:0;top:0;pointer-events:auto;padding:0 0 12px;min-height:44px;display:flex;align-items:flex-end;white-space:nowrap;will-change:transform}
+#pins span{background:var(--paper);border-radius:7px;padding:4px 9px;font-size:13px;font-weight:700;box-shadow:0 2px 8px #0a1c2c40;position:relative}
+#pins span::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:12px;background:#fff}
+#pins .on span{background:var(--go);color:#fff}#pins .on span::after{background:var(--go)}
+</style>
+<div id="pins"></div>
+<style>
+#pins i,#list i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;flex:none}
+#links{display:flex;gap:8px;margin-bottom:9px}
+#links>*{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:#e9eef1;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none;text-align:center;line-height:1.15;padding:0 8px}
+#sheet{position:fixed;left:20px;top:20px;bottom:205px;width:340px;background:var(--paper);border-radius:16px;box-shadow:0 8px 30px #0a1c2c38;display:flex;flex-direction:column;z-index:2;overflow:hidden}
+#sheet h2{margin:0;padding:16px 60px 10px 18px;font-size:21px;font-weight:800}
+#sx{position:absolute;right:6px;top:6px;width:44px;height:44px;font-size:26px;line-height:1}
+#find{margin:0 14px;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;color:inherit;background:#fff}
+#cats{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;flex:none;scrollbar-width:thin}
+#cats button{flex:none;min-height:40px;padding:0 13px;border-radius:20px;background:#e9eef1;font-weight:600;font-size:14px}#cats [aria-pressed=true]{background:var(--ink);color:#fff}
+#list{overflow:auto;flex:1;padding:0 8px 10px}#list button{display:flex;align-items:baseline;width:100%;text-align:left;padding:9px 10px;border-top:1px solid var(--line);font-weight:600;font-size:15px}#list span{flex:1}#list small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+#gis{position:fixed;inset:0;z-index:5;background:#f3eedd;display:flex;flex-direction:column}#gis iframe{flex:1;border:0;width:100%}
+#gb{display:flex;gap:8px;align-items:center;padding:10px 14px;background:var(--paper)}#gb b{flex:1;font-size:17px}#gb button{min-height:44px;padding:0 14px;border-radius:10px;background:#e9eef1;font-weight:700;font-size:15px}#gb #gx{background:var(--ink);color:#fff}
+#desc,#addr,#tel{margin:0 0 10px;font-size:15px}#tel{display:block;color:inherit;font-weight:700}#warn{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#fff1d9;color:#5c3a05;font-size:14px}
+#acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}#acts a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:10px;background:#e9eef1;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none;text-align:center;line-height:1.15;padding:0 8px}#acts #g1{background:#1f8a3b;color:#fff}#acts #g3{grid-column:1/-1}
+[hidden]{display:none!important}
+body.sheet header{display:none}
+@media(max-width:700px){#sheet{left:10px;right:10px;width:auto;top:auto;bottom:10px;height:66%}body.sheet #dock{display:none}#links>*{font-size:14px}}
+#dock{position:fixed;left:50%;bottom:14px;translate:-50% 0;width:min(760px,calc(100% - 20px));background:var(--paper);border-radius:16px;padding:10px 14px 9px;box-shadow:0 8px 30px #0a1c2c38}
+#row{display:flex;gap:16px;align-items:center}
+#fly{flex:none;background:var(--go);color:#fff;font-weight:700;border-radius:10px;min-height:48px;padding:0 18px}
+#time{flex:1}
+#t{width:100%;height:28px;margin:0;display:block;appearance:none;background:none;cursor:pointer}
+#t::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#f0a15c,#7fc0ee 18%,#5aace8 55%,#f08a4b 78%,#2c3f73 88%,#0d1836)}
+#t::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#f0a15c,#7fc0ee 18%,#5aace8 55%,#f08a4b 78%,#2c3f73 88%,#0d1836)}
+#t::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--ink);margin-top:-8px}
+#t::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+#pre{display:flex;justify-content:space-between}
+#pre button{font-size:14px;padding:3px 6px;min-height:30px;color:var(--soft);font-weight:500}
+#pre .on{color:var(--ink);font-weight:700}
+#src{margin:6px 0 0;font-size:13px;line-height:1.35;color:var(--soft)}#src a{color:inherit}
+#card{position:fixed;right:20px;top:20px;width:340px;max-height:calc(100% - 215px);overflow:auto;background:var(--paper);border-radius:16px;box-shadow:0 8px 30px #0a1c2c38}
+#card .in{padding:14px 18px 18px}
+#card h2{margin:0;font-size:23px;line-height:1.12;font-weight:800;letter-spacing:-.02em;padding-right:44px}
+#x{position:absolute;right:6px;top:6px;width:44px;height:44px;font-size:26px;line-height:1;background:#fff;border-radius:50%;z-index:1}
+#k{margin:3px 0 10px;color:var(--soft)}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}dt{font-size:13px;color:var(--soft)}dd{margin:0;font-size:20px;font-weight:700}
+#vid{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#13212c}
+.btn{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:10px;background:var(--ink)!important;color:#fff!important;font-weight:700;padding:0 14px;text-align:center}
+#file{position:absolute;opacity:0;width:1px;height:1px}#file:focus-visible+.btn{outline:3px solid #1378d1;outline-offset:2px}
+#hint{font-size:14px;color:var(--soft);margin:9px 0 0}
+@media(max-width:700px){header{left:16px;top:12px}#row{gap:12px}#fly{padding:0 13px}
+#card{left:10px;right:10px;width:auto;top:auto;bottom:10px;max-height:62%}
+body.sel #dock,body.sel header p{display:none}#hud{right:auto;left:16px;top:54px}body.fly header p{display:none}}
+</style>
+<aside id="card" hidden aria-live="polite"><button id="x" aria-label="Жабу">×</button><video id="vid" hidden muted loop playsinline controls></video>
+<div class="in"><h2 id="n"></h2><p id="k"></p><p id="addr"></p><p id="desc"></p><a id="tel"></a><p id="warn"></p><div id="acts"><a id="g1" target="_blank" rel="noopener">Жол салу</a><a id="g2" target="_blank" rel="noopener">2GIS-те ашу</a><a id="g3">Жамбыл гидте толығырақ</a></div><dl><div><dt>Картадағы ауданы</dt><dd id="a"></dd></div><div><dt>Теңіз деңгейінен</dt><dd id="e"></dd></div></dl>
+<input type="file" id="file" accept="video/*"><label class="btn" for="file" id="fl">Дрон видеосын қосу</label>
+<p id="hint">Видео тек осы құрылғыда ашылады, интернетке жүктелмейді.</p></div></aside>
+<section id="sheet" hidden aria-label="Орындар тізімі"><h2>Ұзынағаш орындары</h2><button id="sx" aria-label="Жабу">×</button><input id="find" type="search" placeholder="Іздеу: базар, мектеп, ЦОН" aria-label="Орын іздеу" autocomplete="off"><div id="cats"></div><div id="list"></div></section>
+<div id="gis" hidden role="dialog" aria-label="2GIS картасы"><div id="gb"><b>2GIS картасы</b><button id="gn"></button><button id="gx">3D-ға қайту</button></div><iframe id="gf" title="2GIS картасы"></iframe></div>
+<div id="dock"><div id="links"><button id="open">Орындар тізімі</button><button id="gopen">2GIS картасы</button><a href="https://zhambyl-gid.vercel.app/#home">Жамбыл гид</a></div><div id="row"><button id="fly">Дронмен ұшу</button><div id="time"><input id="t" type="range" min="5.5" max="23" step=".05" value="17.2" aria-label="Тәулік уақыты"><div id="pre"><button data-t="6.8">Таң</button><button data-t="12.5">Түс</button><button data-t="18.6">Кеш</button><button data-t="22">Түн</button></div></div></div>
+<p id="src">Карта: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, бедер: Terrain Tiles. Мекенжайлар: 2GIS, Google Maps. Биіктік, түс, ағаш, көлік, мұнара және картада жоқ 11 жаңа ғимарат шартты.</p></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script type="module" src="town.js?v=2"></script>
+<script>addEventListener('error',()=>{const l=document.getElementById('load');if(!l.hidden)document.getElementById('msg').textContent='3D көрініс ашылмады. Бетті жаңартып көріңіз немесе Chrome браузерімен кіріңіз.'},true)</script>
+</body></html>
