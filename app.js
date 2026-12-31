@@ -17,17 +17,17 @@ const CAT={
 const ic=(c,k='ic')=>`<span class="${k}" style="background:${CAT[c][1]}"><svg viewBox="0 0 24 24" aria-hidden="true">${CAT[c][2]}</svg></span>`;
 const NI={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',services:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',people:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',d3:'<path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/>'};
 const sv=p=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-NI.media='<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>';NI.taxi='<path d="M4 17v-4l2-6h12l2 6v4zM4 13h16M7 17v2M17 17v2M10 4h4v3h-4z"/>';NI.profile='<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>';
+NI.media='<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>';NI.taxi='<path d="M4 17v-4l2-6h12l2 6v4zM4 13h16M7 17v2M17 17v2M10 4h4v3h-4z"/>';NI.profile='<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="10" r="3"/><path d="M6 19c1-3 3.500-4.500 6-4.500s5 1.500 6 4.500"/>';
 const LG='<svg width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="34" r="22" stroke="#0F3D4C" stroke-width="3.5"/><path d="M32 6l-3 6h6z" fill="#0F3D4C"/><path d="M16 48l11-16 6 8 5-6 10 14z" fill="#0F3D4C"/></svg>';
 const nb=(k,l,x='')=>`<button${x} data-go="${k}">${sv(NI[k])}${l}</button>`;
-$$('.nav').forEach(n=>n.innerHTML=`<div class="lg"><i>${LG}</i><span>Жамбыл гид</span></div>`+[['home','Басты'],['map','Карта'],['services','Орындар'],['people','Тұлғалар']].map(a=>nb(...a)).join('')+`<a href="${T3}">${sv(NI.d3)}3D ауыл</a><hr class="xt">`+[['media','Видеолар'],['taxi','Такси'],['profile','Таңдаулы, баптау']].map(a=>nb(...a,' class="xt"')).join(''));
+$$('.nav').forEach(n=>n.innerHTML=`<div class="lg"><i>${LG}</i><span>Жамбыл гид</span></div>`+[['home','Басты'],['map','Карта'],['services','Орындар'],['people','Тұлғалар']].map(a=>nb(...a)).join('')+`<a href="${T3}">${sv(NI.d3)}3D ауыл</a><hr class="xt">`+[['media','Видеолар'],['taxi','Такси'],['profile','Жеке кабинет']].map(a=>nb(...a,' class="xt"')).join(''));
 const BK=sv('<path d="m15 18-6-6 6-6"/>');$$('.back').forEach(b=>b.innerHTML=BK);
 
 let D,by={},cat='tarih',mcat='all',cur='home',lm,layer,vlay,gpage=0;const hist=[];
 let favs=[];try{favs=JSON.parse(localStorage.getItem('zg-fav')||'[]')}catch(e){}
 const TAB={place:'services',districts:'home',monuments:'home',taxi:'home',profile:'home',media:'home'};
 function go(id,push=true){
-  if(!$('#'+id))return;if(push&&cur!==id&&cur!=='splash')hist.push(location.hash);cur=id;
+  if(!$('#'+id))return;if(push&&cur!==id&&cur!=='splash')hist.push(location.hash);cur=id;$('#topbar').classList.toggle('sp',id==='splash');
   $$('.screen').forEach(s=>{s.classList.toggle('on',s.id===id);s.inert=s.id!==id});
   $$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id||(b.dataset.go===TAB[id]&&!(innerWidth>=1100&&['media','taxi','profile'].includes(id)))));
   const sc=$('#'+id+' .scroll');if(sc)sc.scrollTop=0;
@@ -71,7 +71,7 @@ function openMap(){
   if(!lm){
     lm=L.map('lmap',{zoomControl:false}).setView([43.22,76.25],10);L.control.zoom({position:'topright'}).addTo(lm);tiles().addTo(lm);
     L.polygon(D.border,{color:'#C2541B',weight:3,fillColor:'#F2A33A',fillOpacity:.07,interactive:false}).addTo(lm);
-    vlay=L.layerGroup();D.vil.forEach(v=>L.marker([v[1],v[2]],{icon:L.divIcon({className:'vl',iconSize:null,html:esc(v[0])}),interactive:false,keyboard:false}).addTo(vlay));
+    vlay=L.layerGroup();D.vil.forEach(v=>L.marker([v[1],v[2]],{icon:L.divIcon({className:'vl',iconSize:null,html:esc(tr(v[0]))}),interactive:false,keyboard:false}).addTo(vlay));
     layer=L.layerGroup().addTo(lm);const z=()=>lm.getZoom()>=9&&lm.getZoom()<14?vlay.addTo(lm):vlay.remove();lm.on('zoomend',z);z();drawPins(true);
   }
   setTimeout(()=>lm.invalidateSize(),60);
@@ -97,35 +97,39 @@ function drawFav(){$('#flist').innerHTML=favs.filter(i=>by[i]).map(i=>item(by[i]
 const norm=s=>s.toLowerCase().replace(/[қ]/g,'к').replace(/[ғ]/g,'г').replace(/[әä]/g,'а').replace(/[іi]/g,'и').replace(/[ңñ]/g,'н').replace(/[ұү]/g,'у').replace(/[ө]/g,'о').replace(/[һ]/g,'х').replace(/ы/g,'и');
 function search(v){
   const q=norm(v.trim());$('#homebody').hidden=!!q;if(!q){$('#results').innerHTML='';return}
-  const a=D.places.filter(o=>norm(o.n+' '+o.a+' '+CAT[o.c][0]).includes(q)).slice(0,40),p=D.people.filter(o=>norm(o.n+' '+o.r).includes(q)),w=D.vil.filter(o=>norm(o[0]).includes(q)).slice(0,8);
-  $('#results').innerHTML=(p.length?`<div class="grid" style="margin-bottom:10px">${p.map(o=>`<button class="card it" data-person="${o.id}"><span><b>${esc(o.n)}</b><small>${esc(o.r)}, ${o.y}</small></span></button>`).join('')}</div>`:'')+(w.length?`<div class="grid" style="margin-bottom:10px">${w.map(o=>`<button class="card it" data-v="${esc(o[0])}"><span><b>${esc(o[0])}</b><small>Ауыл, картадан көру</small></span></button>`).join('')}</div>`:'')+`<div class="grid">${a.map(item).join('')}</div>`+(a.length+p.length+w.length?'':'<p class="cnt">Ештеңе табылмады. Басқаша жазып көріңіз.</p>');
+  const a=D.places.filter(o=>norm([o.n,o.a,CAT[o.c][0],tr(o.n),tr(CAT[o.c][0])].join(' ')).includes(q)).slice(0,40),p=D.people.filter(o=>norm([o.n,o.r,tr(o.n)].join(' ')).includes(q)),w=D.vil.filter(o=>norm(o[0]+' '+tr(o[0])).includes(q)).slice(0,8);
+  $('#results').innerHTML=(p.length?`<div class="grid" style="margin-bottom:10px">${p.map(o=>`<button class="card it" data-person="${o.id}"><span><b>${esc(o.n)}</b><small>${esc(tr(o.r))}, ${o.y}</small></span></button>`).join('')}</div>`:'')+(w.length?`<div class="grid" style="margin-bottom:10px">${w.map(o=>`<button class="card it" data-v="${esc(o[0])}"><span><b>${esc(o[0])}</b><small>Ауыл, картадан көру</small></span></button>`).join('')}</div>`:'')+`<div class="grid">${a.map(item).join('')}</div>`+(a.length+p.length+w.length?'':'<p class="cnt">Ештеңе табылмады. Басқаша жазып көріңіз.</p>');
 }
 function village(n){const v=D.vil.find(x=>x[0]===n);if(!v)return;go('map');setMV('osm');setM('all',false);lm.setView([v[1],v[2]],13)}
 function person(id){go('people');const e=$('#'+id);if(e)e.scrollIntoView({block:'start'})}
+const EG=[['https://egov.kz/','eGov.kz порталы','Мемлекеттік қызметтер, анықтамалар'],['https://egov.kz/cms/kk/information/about/mobile_application','eGov Mobile қосымшасы','Телефонға арналған ресми қосымша туралы'],['https://eotinish.kz/','eOtinish: өтініш жіберу','Әкімдікке, мемлекеттік органға ресми өтініш'],['tel:1414','1414 анықтама орталығы','Мемлекеттік қызметтер туралы тегін кеңес']];
+function openEgov(){const I='<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>';
+  $('#egl').innerHTML=EG.map(e=>`<a class="card it" ${e[0].startsWith('tel')?'':'target="_blank" rel="noopener"'} href="${e[0]}">${I}<span><b>${e[1]}</b><small>${e[2]}</small></span></a>`).join('')+(D&&D.places.find(o=>o.n.startsWith('ХҚКО'))?`<button class="card it" data-close data-tson>${I}<span><b>Ұзынағаш ХҚКО (ЦОН)</b><small>Мекенжайы мен картасы</small></span></button>`:'');
+  const t=$('[data-tson]');if(t)t.onclick=()=>openPlace(D.places.find(o=>o.n.startsWith('ХҚКО')).id);$('#egov').showModal()}
 function setTheme(t){document.documentElement.dataset.theme=t;$$('[data-theme-set]').forEach(b=>b.classList.toggle('on',b.dataset.themeSet===t));$('meta[name=theme-color]').content=t==='dark'?'#081419':'#0F3D4C';try{localStorage.setItem('zg-theme',t)}catch(e){}}
 function route(h,push){h=decodeURIComponent(h.slice(1));if(h.startsWith('p='))openPlace(h.slice(2),push);else if(h&&$('#'+CSS.escape(h))?.classList.contains('screen')&&h!=='place')go(h,push);else if(h)go('home',push)}
 
 document.addEventListener('click',e=>{
-  const el=e.target.closest('[data-go],[data-p],[data-c],[data-mc],[data-mv],[data-gp],[data-fav],[data-back],[data-theme-set],[data-v],[data-person],[data-cat]');if(!el)return;const d=el.dataset;
-  if('back'in d)back();else if(d.go)go(d.go);else if(d.p)openPlace(d.p);else if(d.cat){setCat(d.cat);go('services')}else if(d.c)setCat(d.c);else if(d.mc)setM(d.mc);else if(d.mv)setMV(d.mv);
+  const el=e.target.closest('[data-go],[data-p],[data-c],[data-mc],[data-mv],[data-gp],[data-fav],[data-back],[data-theme-set],[data-v],[data-person],[data-cat],[data-theme-tog],[data-egov],[data-close]');if(!el)return;const d=el.dataset;
+  if('back'in d)back();else if('themeTog'in d)setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');else if('egov'in d)openEgov();else if('close'in d)el.closest('dialog').close();else if(d.go)go(d.go);else if(d.p)openPlace(d.p);else if(d.cat){setCat(d.cat);go('services')}else if(d.c)setCat(d.c);else if(d.mc)setM(d.mc);else if(d.mv)setMV(d.mv);
   else if('gp'in d){gpage++;drawGis()}else if(d.v)village(d.v);else if(d.person)person(d.person);else if(d.themeSet)setTheme(d.themeSet);
-  else if(d.fav){const i=favs.indexOf(d.fav);i<0?favs.push(d.fav):favs.splice(i,1);el.classList.toggle('on',i<0);el.setAttribute('aria-pressed',i<0);toast(i<0?'Сақталды':'Таңдаулыдан алынды');try{localStorage.setItem('zg-fav',JSON.stringify(favs))}catch(e){}}
+  else if(d.fav){const i=favs.indexOf(d.fav);i<0?favs.push(d.fav):favs.splice(i,1);el.classList.toggle('on',i<0);el.setAttribute('aria-pressed',i<0);toast(i<0?'Сақталды':'Таңдаулыдан алынды');try{localStorage.setItem('zg-fav',JSON.stringify(favs))}catch(e){}window.syncFav?.()}
 });
 let saved='light';try{saved=localStorage.getItem('zg-theme')||'light'}catch(e){}setTheme(saved);
 $$('.screen').forEach(s=>s.inert=s.id!=='splash');
 
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;d.places.forEach(o=>by[o.id]=o);const K=Object.keys(CAT);
-  $('#tiles').innerHTML=K.map(c=>`<button class="card tile" data-cat="${c}">${ic(c)}${CAT[c][0]}</button>`).join('')+`<button class="card tile" data-go="taxi"><span class="ic" style="background:#D99A12"><svg viewBox="0 0 24 24"><path d="M4 17v-4l2-6h12l2 6v4zM4 13h16M7 17v2M17 17v2M10 4h4v3h-4z"/></svg></span>Такси</button><button class="card tile" data-go="profile"><span class="ic" style="background:#6B7C82"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg></span>Таңдаулы, баптау</button>`;
+Promise.all([fetch('data.json').then(r=>r.json()),I18N]).then(([d])=>{D=d;d.places.forEach(o=>by[o.id]=o);const K=Object.keys(CAT);
+  $('#tiles').innerHTML=K.map(c=>`<button class="card tile" data-cat="${c}">${ic(c)}${CAT[c][0]}</button>`).join('')+`<button class="card tile" data-go="taxi"><span class="ic" style="background:#D99A12"><svg viewBox="0 0 24 24"><path d="M4 17v-4l2-6h12l2 6v4zM4 13h16M7 17v2M17 17v2M10 4h4v3h-4z"/></svg></span>Такси</button><button class="card tile" data-go="profile"><span class="ic" style="background:#6B7C82"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg></span>Жеке кабинет</button>`;
   $('#top').innerHTML=['tanbaly','zh','su','memorial_saurik','k_nauryzbai','ungirtas'].map(i=>{const o=by[i],m=o.img;return`<button class="card place" data-p="${i}">${m?`<img src="${m[0]}" alt="" loading="lazy">`:`<div class="ph" style="background:${CAT[o.c][1]}">${ic(o.c)}</div>`}<span>${esc(o.n)}</span></button>`}).join('');
   $('#about').innerHTML=`<button class="card it" data-go="districts"><img class="ic" src="images/uzynagash.jpg" alt=""><span><b>24 ауылдық округ</b><small>61 ауыл, 163 мың тұрғын (2021)</small></span></button><button class="card it" data-go="monuments"><img class="ic" src="images/tanbaly.jpg" alt=""><span><b>Қорғаудағы ескерткіштер</b><small>Кесенелер, қорғандар, ежелгі қалашық</small></span></button><button class="card it" data-go="people"><img class="ic" src="images/p-zhambyl.jpg" alt=""><span><b>Ұлы тұлғалар</b><small>${d.people.length} ақын, батыр, өнер адамы</small></span></button>`;
-  $('#news').innerHTML='<div class="grid">'+d.news.map(n=>`<a class="card news" target="_blank" rel="noopener" href="${n[2]}"><small>${n[0]}, ${n[3]}</small><p>${esc(n[1])}</p></a>`).join('')+'</div>';
+  $('#news').innerHTML='<div class="grid">'+d.news.map(n=>`<a class="card news" target="_blank" rel="noopener" href="${n[2]}"><small>${tr(n[0])}, ${n[3]}</small><p>${esc(n[1])}</p></a>`).join('')+'</div>';
   $('#schips').innerHTML=K.map(c=>`<button class="chip" data-c="${c}">${CAT[c][0]}</button>`).join('');
   $('#mchips').innerHTML='<button class="chip on" data-mc="all">Барлығы</button>'+K.map(c=>`<button class="chip" data-mc="${c}">${CAT[c][0]}</button>`).join('');
-  $('#plist').innerHTML=d.people.map(p=>`<article class="card per" id="${p.id}"><div class="top">${p.img?`<img class="av" src="${p.img}" alt="${esc(p.n)}" loading="lazy">`:`<div class="av" aria-hidden="true">${p.n[0]}</div>`}<div><h3>${esc(p.n)}</h3><small>${p.y}<br>${esc(p.r)}</small></div></div><p>${esc(p.d)}</p>${p.cr?`<p class="cr">${esc(p.cr)}</p>`:''}${p.g||p.m?`<div class="lk">${p.g?`<button data-p="${p.g}">Зираты қайда?</button>`:''}${p.m?`<button data-p="${p.m}">${({madeniet:'Музейі',tarih:'Ескерткіші',mektep:'Атындағы мектеп'})[by[p.m].c]}</button>`:''}</div>`:''}</article>`).join('');
+  $('#plist').innerHTML=d.people.map(p=>`<article class="card per" id="${p.id}"><div class="top">${p.img?`<img class="av" src="${p.img}" alt="${esc(p.n)}" loading="lazy">`:`<div class="av" aria-hidden="true">${tr(p.n)[0]}</div>`}<div><h3>${esc(p.n)}</h3><small>${p.y}<br>${esc(p.r)}</small></div></div><p>${esc(p.d)}</p>${p.cr?`<p class="cr">${esc(p.cr)}</p>`:''}${p.g||p.m?`<div class="lk">${p.g?`<button data-p="${p.g}">Зираты қайда?</button>`:''}${p.m?`<button data-p="${p.m}">${({madeniet:'Музейі',tarih:'Ескерткіші',mektep:'Атындағы мектеп'})[by[p.m].c]}</button>`:''}</div>`:''}</article>`).join('');
   $('#dlist').innerHTML=d.okr.map(o=>`<${o[2]?`button data-v="${esc(o[2])}"`:'div'} class="card it"><span><b>${o[0]} округі</b><small>${o[1].toLocaleString('ru')} адам</small></span></${o[2]?'button':'div'}>`).join('');
   $('#mlist').innerHTML='<p class="cnt">Алматы облысының жергілікті маңызы бар ескерткіштер тізімі бойынша, ауылдарға топтап берілді.</p>'+d.mon.map(g=>`<h2 style="margin-top:14px">${g[0]}</h2><div class="grid">${g[1].map(m=>`<${m[2]?`button data-p="${m[2]}"`:'div'} class="card it"><span><b>${esc(m[0])}</b><small>${esc(m[1])}</small></span></${m[2]?'button':'div'}>`).join('')}</div>`).join('');
   $('#tlist').innerHTML=d.taxi.map(t=>`<div class="card tx"><b>${esc(t.n)}</b><p>${esc(t.s)}</p><div class="num">${tel(t.t)}</div><div class="acts"><a class="btn btn-amber" href="tel:${t.t}">Қоңырау шалу</a>${t.w?`<a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/${t.t.slice(1)}?text=${encodeURIComponent('Сәлеметсіз бе! Маған такси керек еді. Мекенжайым: ')}">WhatsApp</a>`:''}</div><small>Дереккөз: <a href="${t.src}" target="_blank" rel="noopener">${t.sn}</a></small></div>`).join('');
-  $('#srcs').innerHTML='Мекенжайлар: 2GIS, Google Maps, OpenStreetMap. Ауылдар мен халық саны: Уикипедия, Wikidata. Ескерткіштер: облыстың мемлекеттік тізімі.<br>Суреттер: '+d.cred.map(c=>`${c[0]} — ${c[1]}`).join('; ')+'. Музей суреттері автордың өз қорынан.';
+  $('#srcs').innerHTML='Мекенжайлар: 2GIS, Google Maps, OpenStreetMap. Ауылдар мен халық саны: Уикипедия, Wikidata. Ескерткіштер: облыстың мемлекеттік тізімі.<br>'+tr('Суреттер:')+' '+d.cred.map(c=>`${tr(c[0])} — ${c[1]}`).join('; ')+'. '+tr('Музей суреттері автордың өз қорынан.');
   setCat('tarih');$('#q').oninput=e=>search(e.target.value);route(location.hash,false);
 }).catch(()=>toast('Деректер ашылмады. Бетті жаңартып көріңіз.'));
 addEventListener('hashchange',()=>D&&route(location.hash,false));

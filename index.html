@@ -74,6 +74,40 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 45%)}
 .cover .back{z-index:2}
 
+/* ---- Жоғарғы жолақ: тіл, күн/ай, кабинет ---- */
+.app{--tb:56px;--rail:0px}
+.screen:not(#splash){top:var(--tb)}
+.topbar{position:absolute;top:0;left:var(--rail);right:0;height:var(--tb);z-index:30;display:flex;align-items:center;gap:8px;padding:0 14px 0 16px;background:var(--hdr);color:#fff}
+.topbar .bl{display:flex;align-items:center;gap:9px;margin-right:auto;font:700 17px "Playfair Display",serif;white-space:nowrap;color:#fff}
+.topbar .bl i{width:34px;height:34px;border-radius:50%;background:var(--amber);display:grid;place-items:center;flex:none}
+.lgs{display:flex;background:rgba(255,255,255,.14);border-radius:10px;padding:3px}
+.lgs button{height:32px;min-width:38px;padding:0 5px;border-radius:8px;font-size:12px;font-weight:700;color:#fff}
+.lgs button.on{background:#fff;color:#0F3D4C}
+.tbi{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none;color:#fff}
+.tbi.in{background:var(--amber);color:#12262D;font-weight:700;font-size:15px}
+.topbar.sp{left:0;background:none}.topbar.sp .bl{visibility:hidden}
+.topbar.sp .lgs,.topbar.sp .tbi:not(.in){background:rgba(8,30,45,.55)}
+[data-theme="dark"] .mo,[data-theme="light"] .su{display:none}
+.hdr{padding-top:10px!important}
+/* Кабинет */
+.acc{max-width:560px}.tabs{margin-bottom:14px}
+.fld{display:block;margin-bottom:12px;font-size:14px;font-weight:600}.fld input{display:block;width:100%;height:50px;margin-top:6px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0 14px;font:inherit;font-weight:400;font-size:16px}
+.chk{display:flex;gap:10px;font-size:14px;line-height:1.45;margin:4px 0 14px;cursor:pointer}.chk input{width:22px;height:22px;flex:none;accent-color:#0F3D4C}
+.err{color:#B3261E;font-size:14px;font-weight:600;margin-bottom:10px}[data-theme="dark"] .err{color:#FFB4AB}.err:empty{display:none}
+.acc .hint{color:var(--muted);font-size:14px;line-height:1.5;margin-bottom:14px}
+.who{display:flex;gap:14px;align-items:center;padding:16px;margin-bottom:14px}.who i{width:56px;height:56px;border-radius:50%;background:var(--amber);color:#12262D;display:grid;place-items:center;font:700 22px "Playfair Display",serif;flex:none}
+.who span{min-width:0}.who b{display:block;font-size:17px;overflow-wrap:anywhere}.who small{display:block;color:var(--muted);font-size:14px;overflow-wrap:anywhere;margin-top:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dang{color:#B3261E;font-weight:600;font-size:14px;padding:14px 0}[data-theme="dark"] .dang{color:#FFB4AB}
+.btn[disabled]{opacity:.6}
+.egc{margin:14px 0 6px}.egc .ic{background:#1F6FB5}
+dialog{border:0;border-radius:20px;padding:0;width:min(480px,calc(100vw - 28px));max-height:86dvh;margin:auto;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(4,18,24,.6)}
+.dl{padding:20px}.dl .sh{gap:12px;margin-bottom:10px}.dl h2{font-size:20px}.dl p{font-size:15px;line-height:1.5;margin-bottom:12px}
+.dl .cl{width:44px;height:44px;border-radius:12px;background:var(--chip);display:grid;place-items:center;flex:none}
+.dl .it{text-decoration:none;color:inherit;margin-bottom:8px}.dl .it .ic{background:#1F6FB5}
+.dl .warn{margin:12px 0 0}
+@media(max-width:385px){.topbar .bl span{display:none}}
+
 /* Nav */
 .nav{display:grid;grid-template-columns:repeat(4,1fr);background:var(--nav);border-top:1px solid var(--line);padding:6px 0 calc(env(safe-area-inset-bottom) + 8px);transition:background .3s}
 .nav button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--nav-ink);padding:4px 0}
@@ -156,10 +190,10 @@ a.news{display:block;color:inherit;text-decoration:none}
 .soc a{text-decoration:none;color:inherit}
 @media(max-width:359px){.places{grid-template-columns:1fr}.nav button,.nav a{font-size:11px}}
 @media(min-width:700px){
-  .app{--rail:92px;--gut:28px}
+  .app{--rail:92px;--gut:28px}.topbar{padding:0 var(--gut)}.topbar:not(.sp) .bl{visibility:hidden}
   .screen{transform:none;transition:none}
   .screen:not(#splash){padding-left:var(--rail)}
-  .nav{position:absolute;left:0;top:0;bottom:0;width:var(--rail);display:flex;flex-direction:column;gap:4px;border-top:0;border-right:1px solid var(--line);padding:16px 8px;overflow-y:auto;scrollbar-width:none}
+  .nav{position:absolute;left:0;top:calc(-1*var(--tb));bottom:0;z-index:31;width:var(--rail);display:flex;flex-direction:column;gap:4px;border-top:0;border-right:1px solid var(--line);padding:16px 8px;overflow-y:auto;scrollbar-width:none}
   .nav button,.nav a{padding:12px 4px;border-radius:14px;flex:none}
   .nav button.on{background:var(--chip)}
   .nav .lg{display:grid;place-items:center;margin:0 auto 14px;width:52px;height:52px;border-radius:50%;background:var(--amber);flex:none}
@@ -179,6 +213,7 @@ a.news{display:block;color:inherit;text-decoration:none}
   #map .chips{flex-wrap:nowrap}
   #map .seg{max-width:440px}#map .mtop{padding-left:var(--gut)!important}
   .toast{bottom:32px}
+  .acc .two{gap:12px}
   .logo{width:120px;height:120px}.brand{font-size:52px}.tag{font-size:19px;max-width:460px}
 }
 @media(min-width:1100px){
@@ -230,6 +265,12 @@ posthog.register({app:'zhambyl-gid'});
 </head>
 <body>
 <div class="app" id="app">
+<header class="topbar sp" id="topbar"><div class="bl"><i><svg width="22" height="22" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="34" r="22" stroke="#0F3D4C" stroke-width="4"/><path d="M16 48l11-16 6 8 5-6 10 14z" fill="#0F3D4C"/></svg></i><span>Жамбыл гид</span></div>
+  <div class="lgs" role="group" aria-label="Тіл"><button data-lang="kk" lang="kk" aria-label="Қазақша">ҚАЗ</button><button data-lang="ru" lang="ru" aria-label="Русский">РУС</button><button data-lang="en" lang="en" aria-label="English">ENG</button></div>
+  <button class="tbi" id="thb" data-theme-tog aria-label="Қараңғы не жарық түр" title="Қараңғы не жарық түр"><svg class="mo" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg><svg class="su" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg></button>
+  <button class="tbi ph-no-capture" id="acb" data-go="profile" data-noi18n aria-label="Жеке кабинет" title="Жеке кабинет"></button>
+</header>
+
 
 <section class="screen on" id="splash">
   <div class="hero" role="img" aria-label="Тау аңғарындағы саяхатшылар"></div>
@@ -293,14 +334,21 @@ posthog.register({app:'zhambyl-gid'});
   <div class="sec"><h2>Ресми парақшалар</h2><div class="soc" id="soc"></div><p class="src" style="padding-top:14px">Видеолар Instagram мен TikTok-тың өзінен ашылады, авторлары сол парақшаларда көрсетілген.</p></div></div><nav class="nav"></nav></section>
 
 <section class="screen" id="profile"><div class="scroll">
-  <div class="hdr bk"><button class="back" data-back aria-label="Артқа"></button><h1>Таңдаулылар мен баптау</h1></div>
-  <div class="sec"><div class="card row">Тақырып<div class="seg" id="seg"><button data-theme-set="light">Жарық</button><button data-theme-set="dark">Қараңғы</button></div></div>
+  <div class="hdr bk"><button class="back" data-back aria-label="Артқа"></button><h1>Жеке кабинет</h1></div>
+  <div class="sec"><div class="acc"><div id="acc" class="ph-no-capture"></div>
+  <button class="card vcard egc" data-egov><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 21h16M6 21V10M10 21V10M14 21V10M18 21V10M3 10l9-6 9 6z"/></svg></span><span><b>eGov қызметтері</b><small>Мемлекеттік қызметтер мен eGov арқылы кіру</small></span></button></div>
   <h2 style="margin-top:18px">Сақталған орындар</h2><div class="grid" id="flist"></div>
   <h2 style="margin-top:22px">Дереккөздер</h2><p class="src" id="srcs"></p></div></div><nav class="nav"></nav></section>
 
+<dialog id="egov" aria-labelledby="egt"><div class="dl"><div class="sh"><h2 id="egt">eGov-қа қосылу</h2><button class="cl" data-close aria-label="Жабу"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p>eGov арқылы кіру әзірге қосылмаған. Ол үшін мемлекеттік оператормен ресми келісім керек. Қазір қызметтерді порталдың өзінен ашыңыз:</p>
+  <div id="egl"></div><p class="warn">Қауіпсіздік: ЖСН-ді, ЭЦҚ мен eGov құпиясөзін бұл сайтқа жазбаңыз. Біз оларды ешқашан сұрамаймыз.</p></div></dialog>
+<dialog id="deld" aria-labelledby="det"><div class="dl"><h2 id="det" style="margin-bottom:10px">Аккаунтты өшіру</h2><p>Аккаунт пен оның деректері біржола өшіріледі. Жалғастырасыз ба?</p><div class="two"><button class="btn btn-ghost" data-close>Жоқ, қалдыру</button><button class="btn btn-teal" id="dely">Иә, өшіру</button></div></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 </div>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="i18n.js"></script>
 <script src="app.js"></script>
+<script src="account.js"></script>
 </body></html>
