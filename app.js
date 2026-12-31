@@ -17,19 +17,29 @@ const CAT={
 const ic=(c,k='ic')=>`<span class="${k}" style="background:${CAT[c][1]}"><svg viewBox="0 0 24 24" aria-hidden="true">${CAT[c][2]}</svg></span>`;
 const NI={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',services:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',people:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',d3:'<path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/>'};
 const sv=p=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-$$('.nav').forEach(n=>n.innerHTML=[['home','Басты'],['map','Карта'],['services','Орындар'],['people','Тұлғалар']].map(([k,l])=>`<button data-go="${k}">${sv(NI[k])}${l}</button>`).join('')+`<a href="${T3}">${sv(NI.d3)}3D ауыл</a>`);
+NI.media='<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>';NI.taxi='<path d="M4 17v-4l2-6h12l2 6v4zM4 13h16M7 17v2M17 17v2M10 4h4v3h-4z"/>';NI.profile='<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>';
+const LG='<svg width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="34" r="22" stroke="#0F3D4C" stroke-width="3.5"/><path d="M32 6l-3 6h6z" fill="#0F3D4C"/><path d="M16 48l11-16 6 8 5-6 10 14z" fill="#0F3D4C"/></svg>';
+const nb=(k,l,x='')=>`<button${x} data-go="${k}">${sv(NI[k])}${l}</button>`;
+$$('.nav').forEach(n=>n.innerHTML=`<div class="lg"><i>${LG}</i><span>Жамбыл гид</span></div>`+[['home','Басты'],['map','Карта'],['services','Орындар'],['people','Тұлғалар']].map(a=>nb(...a)).join('')+`<a href="${T3}">${sv(NI.d3)}3D ауыл</a><hr class="xt">`+[['media','Видеолар'],['taxi','Такси'],['profile','Таңдаулы, баптау']].map(a=>nb(...a,' class="xt"')).join(''));
 const BK=sv('<path d="m15 18-6-6 6-6"/>');$$('.back').forEach(b=>b.innerHTML=BK);
 
 let D,by={},cat='tarih',mcat='all',cur='home',lm,layer,vlay,gpage=0;const hist=[];
 let favs=[];try{favs=JSON.parse(localStorage.getItem('zg-fav')||'[]')}catch(e){}
-const TAB={place:'services',districts:'home',monuments:'home',taxi:'home',profile:'home'};
+const TAB={place:'services',districts:'home',monuments:'home',taxi:'home',profile:'home',media:'home'};
 function go(id,push=true){
   if(!$('#'+id))return;if(push&&cur!==id&&cur!=='splash')hist.push(location.hash);cur=id;
   $$('.screen').forEach(s=>{s.classList.toggle('on',s.id===id);s.inert=s.id!==id});
-  $$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===(TAB[id]||id)));
+  $$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id||(b.dataset.go===TAB[id]&&!(innerWidth>=1100&&['media','taxi','profile'].includes(id)))));
   const sc=$('#'+id+' .scroll');if(sc)sc.scrollTop=0;
   if(id!=='place')try{history.replaceState(null,'','#'+id)}catch(e){}
-  if(id==='map')openMap();if(id==='profile')drawFav();
+  if(id==='map')openMap();if(id==='profile')drawFav();if(id==='media')drawVids();
+}
+const VID=[['DQ_FAxgDJJM','Жамбыл ауданы','2025 жылғы 12 қараша'],['DQV64NPjH25','Мәтібұлақ ауылында жаңа Мәдениет үйі ашылды','2025 жылғы 27 қазан'],['DWLlzexjAV6','Аудандағы Наурыз мерекесі','2026 жылғы 22 наурыз']];
+const SOC=[['Әкімдік, Instagram','@zhambyl_audany','https://www.instagram.com/zhambyl_audany/'],['Әкімдік, TikTok','@zhambyl_audany_akimat','https://www.tiktok.com/@zhambyl_audany_akimat'],['Аудан әкімі Нұрлан Ертас, Instagram','@nurlan_yertas','https://www.instagram.com/nurlan_yertas/']];
+let vd=false;function drawVids(){if(vd)return;vd=true; // видеолар бет ашылғанда ғана жүктеледі
+  $('#vids').innerHTML=VID.map(v=>`<div class="card vid"><iframe loading="lazy" allowfullscreen allow="encrypted-media;picture-in-picture" title="${v[1]}" src="https://www.instagram.com/reel/${v[0]}/embed/"></iframe><p>${v[1]}<small>${v[2]}, @nurlan_yertas</small></p></div>`).join('');
+  $('#tts').innerHTML='<div class="card vid tt"><iframe loading="lazy" allowfullscreen allow="encrypted-media" title="Жамбыл ауданы әкімдігінің TikTok парақшасы" src="https://www.tiktok.com/embed/@zhambyl_audany_akimat"></iframe></div>';
+  $('#soc').innerHTML=SOC.map(s=>`<a class="card news" target="_blank" rel="noopener" href="${s[2]}"><small>${s[0]}</small><p>${s[1]}</p></a>`).join('');
 }
 function back(){const h=hist.pop();route(h&&h!==location.hash?h:'#home',false)}
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
@@ -48,7 +58,7 @@ function openPlace(id,push=true){
   $('#pbody').innerHTML=`<div class="cover" style="background-color:${CAT[o.c][1]};${im[0]?`background-image:url(${im[0]})`:''}"><button class="back" data-back aria-label="Артқа">${BK}</button><button class="back fav ${f?'on':''}" data-fav="${id}" aria-label="Таңдаулыға сақтау" aria-pressed="${f}">${sv('<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>')}</button>${im[0]?'':ic(o.c)}</div>
   <div class="sec in"><div><h1 class="pl-title">${esc(o.n)}</h1><p class="meta">${CAT[o.c][0]}</p>${o.d?`<p class="desc">${esc(o.d)}</p>`:''}${o.u?`<p class="warn">${esc(o.u)}</p>`:''}
   <div class="card info"><div>${esc(o.a)}</div>${o.t?`<div>Телефон: <a href="tel:${o.t}">${tel(o.t)}</a></div>`:''}</div>
-  <div class="acts"><a class="btn btn-teal" target="_blank" rel="noopener" href="${way(o)}">Жол салу (2GIS)</a><a class="btn btn-ghost" target="_blank" rel="noopener" href="${gis(o)}">2GIS-те ашу</a>${near?`<a class="btn btn-ghost" href="${T3}#${id}">3D ауылда көру</a>`:''}<button class="btn btn-amber" data-go="taxi">Такси шақыру</button></div>
+  <div class="acts"><a class="btn btn-teal" target="_blank" rel="noopener" href="${way(o)}">Жол салу (2GIS)</a><a class="btn btn-ghost" target="_blank" rel="noopener" href="${gis(o)}">2GIS-те ашу</a>${isLocal?`<a class="btn btn-ghost" target="_blank" rel="noopener" href="https://2gis.kz/kk/almaty/gallery/firm/${o.g}">2GIS суреттері</a>`:''}${near?`<a class="btn btn-ghost" href="${T3}#${id}">3D ауылда көру</a>`:''}<button class="btn btn-amber" data-go="taxi">Такси шақыру</button></div>
   ${im.length>1?`<div class="gal">${im.slice(1).map(s=>`<img src="${s}" alt="${esc(o.n)}" loading="lazy">`).join('')}</div>`:''}</div>
   <div>${isLocal?`<iframe class="wid" loading="lazy" title="2GIS картасы: ${esc(o.n)}" src="${widget([o.g],o.p,16)}"></iframe>`:`<div class="wid" id="mini"></div>`}</div></div>`;
   go('place',push);try{history.replaceState(null,'','#p='+id)}catch(e){}
