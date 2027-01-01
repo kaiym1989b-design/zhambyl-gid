@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0F3D4C">
 <title>Жамбыл гид</title>
+<link rel="icon" type="image/png" href="images/logo-96.png">
+<link rel="apple-touch-icon" href="images/logo-apple.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="description" content="Жамбыл ауданының (Алматы облысы) картасы: тарихи орындар, кесенелер, музейлер, мемлекеттік мекемелер, кафелер мен такси.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,7 +39,7 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 #splash .overlay{position:absolute;left:0;right:0;top:0;height:61.6%;pointer-events:none;
   background:linear-gradient(180deg,rgba(10,45,62,.55) 0%,rgba(10,45,62,.5) 55%,rgba(14,60,78,0) 100%)}
 .sp-content{position:relative;z-index:2;margin-top:min(150px,17.8dvh);display:flex;flex-direction:column;align-items:center;gap:16px;padding:0 32px;text-align:center;width:100%}
-.logo{width:104px;height:104px;border-radius:50%;background:var(--amber);display:grid;place-items:center;box-shadow:0 6px 18px rgba(8,30,55,.25)}
+.logo{width:104px;height:104px;filter:drop-shadow(0 8px 20px rgba(4,20,35,.4))}.logo img{width:100%;height:100%;display:block}
 .brand{font-family:"Playfair Display",serif;font-size:36px;text-shadow:0 2px 12px rgba(8,30,55,.35)}
 .tag{font-size:15px;line-height:1.45;text-shadow:0 1px 8px rgba(8,30,55,.5);max-width:326px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;border-radius:12px;font-weight:700;font-size:16px}
@@ -79,7 +82,7 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .screen:not(#splash){top:var(--tb)}
 .topbar{position:absolute;top:0;left:var(--rail);right:0;height:var(--tb);z-index:30;display:flex;align-items:center;gap:8px;padding:0 14px 0 16px;background:var(--hdr);color:#fff}
 .topbar .bl{display:flex;align-items:center;gap:9px;margin-right:auto;font:700 17px "Playfair Display",serif;white-space:nowrap;color:#fff}
-.topbar .bl i{width:34px;height:34px;border-radius:50%;background:var(--amber);display:grid;place-items:center;flex:none}
+.topbar .bl i{width:36px;height:36px;display:grid;place-items:center;flex:none}
 .lgs{display:flex;background:rgba(255,255,255,.14);border-radius:10px;padding:3px}
 .lgs button{height:32px;min-width:38px;padding:0 5px;border-radius:8px;font-size:12px;font-weight:700;color:#fff}
 .lgs button.on{background:#fff;color:#0F3D4C}
@@ -199,7 +202,7 @@ a.news{display:block;color:inherit;text-decoration:none}
   .nav{position:absolute;left:0;top:calc(-1*var(--tb));bottom:0;z-index:31;width:var(--rail);display:flex;flex-direction:column;gap:4px;border-top:0;border-right:1px solid var(--line);padding:16px 8px;overflow-y:auto;scrollbar-width:none}
   .nav button,.nav a{padding:12px 4px;border-radius:14px;flex:none}
   .nav button.on{background:var(--chip)}
-  .nav .lg{display:grid;place-items:center;margin:0 auto 14px;width:52px;height:52px;border-radius:50%;background:var(--amber);flex:none}
+  .nav .lg{display:grid;place-items:center;margin:0 auto 14px;width:52px;height:52px;flex:none}
   .nav .lg span{display:none}
   .hdr{padding:26px var(--gut) 22px}.hdr h1{font-size:26px}
   .search{max-width:560px}
@@ -226,7 +229,7 @@ a.news{display:block;color:inherit;text-decoration:none}
   .nav .xt{display:flex}.nav hr{border:0;border-top:1px solid var(--line);margin:10px 6px}
   .nav button:hover,.nav a:hover{background:var(--chip)}
   .nav .lg{display:flex;align-items:center;gap:12px;width:auto;height:auto;background:none;border-radius:0;margin:0 6px 18px;justify-content:flex-start}
-  .nav .lg i{width:46px;height:46px;border-radius:50%;background:var(--amber);display:grid;place-items:center;flex:none}
+  .nav .lg i{width:48px;height:48px;display:grid;place-items:center;flex:none}
   .nav .lg span{display:block;font:700 21px "Playfair Display",serif;color:var(--ink)}
   .scroll>.sec,#homebody>.sec,.scroll>.chips,.scroll>.hdr:not(.bk)>*{width:100%;max-width:1480px}
   .scroll>.hdr:not(.bk)>*{max-width:calc(1480px - 2*var(--gut))}
@@ -268,7 +271,7 @@ posthog.register({app:'zhambyl-gid'});
 </head>
 <body>
 <div class="app" id="app">
-<header class="topbar sp" id="topbar"><div class="bl"><i><svg width="22" height="22" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="34" r="22" stroke="#0F3D4C" stroke-width="4"/><path d="M16 48l11-16 6 8 5-6 10 14z" fill="#0F3D4C"/></svg></i><span>Жамбыл гид</span></div>
+<header class="topbar sp" id="topbar"><div class="bl"><i><img src="images/logo-96.png" width="36" height="36" alt=""></i><span>Жамбыл гид</span></div>
   <div class="lgs" role="group" aria-label="Тіл"><button data-lang="kk" lang="kk" aria-label="Қазақша">ҚАЗ</button><button data-lang="ru" lang="ru" aria-label="Русский">РУС</button><button data-lang="en" lang="en" aria-label="English">ENG</button></div>
   <button class="tbi" id="thb" data-theme-tog aria-label="Қараңғы не жарық түр" title="Қараңғы не жарық түр"><svg class="mo" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg><svg class="su" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg></button>
   <button class="tbi ph-no-capture" id="acb" data-go="profile" data-noi18n aria-label="Жеке кабинет" title="Жеке кабинет"></button>
@@ -279,7 +282,7 @@ posthog.register({app:'zhambyl-gid'});
   <div class="hero" role="img" aria-label="Тау аңғарындағы саяхатшылар"></div>
   <div class="overlay"></div>
   <div class="sp-content">
-    <div class="logo"><svg width="64" height="64" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="34" r="22" stroke="#0F3D4C" stroke-width="3.5"/><path d="M32 6l-3 6h6z" fill="#0F3D4C"/><path d="M16 48l11-16 6 8 5-6 10 14z" fill="#0F3D4C"/><circle cx="44" cy="25" r="3" fill="#0F3D4C"/></svg></div>
+    <div class="logo"><img src="images/logo-512.png" alt="Жамбыл гид логотипі"></div>
     <div class="brand">Жамбыл гид</div>
     <p class="tag">Жамбыл ауданының картасы, тарихы және күнделікті керек мекенжайлары</p>
     <div style="height:8px"></div>
