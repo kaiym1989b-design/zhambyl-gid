@@ -136,8 +136,8 @@ function setTheme(t){document.documentElement.dataset.theme=t;$$('[data-theme-se
 function route(h,push){h=decodeURIComponent(h.slice(1));if(h.startsWith('p='))openPlace(h.slice(2),push);else if(h&&$('#'+CSS.escape(h))?.classList.contains('screen')&&h!=='place')go(h,push);else if(h)go('home',push)}
 
 document.addEventListener('click',e=>{
-  const el=e.target.closest('[data-go],[data-p],[data-c],[data-mc],[data-mv],[data-gp],[data-fav],[data-back],[data-theme-set],[data-v],[data-person],[data-cat],[data-theme-tog],[data-egov],[data-close]');if(!el)return;const d=el.dataset;
-  if('back'in d)back();else if('themeTog'in d)setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');else if('egov'in d)openEgov();else if('close'in d)el.closest('dialog').close();else if(d.go){if(d.to){$('#txb').value=d.to;taxiLinks()}go(d.go)}else if(d.p)openPlace(d.p);else if(d.cat){setCat(d.cat);go('services')}else if(d.c)setCat(d.c);else if(d.mc)setM(d.mc);else if(d.mv)setMV(d.mv);
+  const el=e.target.closest('[data-go],[data-p],[data-c],[data-mc],[data-mv],[data-gp],[data-fav],[data-back],[data-theme-set],[data-v],[data-person],[data-cat],[data-theme-tog],[data-egov],[data-sig],[data-close]');if(!el)return;const d=el.dataset;
+  if('back'in d)back();else if('themeTog'in d)setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');else if('egov'in d)openEgov();else if('sig'in d)$('#avt').showModal();else if('close'in d)el.closest('dialog').close();else if(d.go){if(d.to){$('#txb').value=d.to;taxiLinks()}go(d.go)}else if(d.p)openPlace(d.p);else if(d.cat){setCat(d.cat);go('services')}else if(d.c)setCat(d.c);else if(d.mc)setM(d.mc);else if(d.mv)setMV(d.mv);
   else if('gp'in d){gpage++;drawGis()}else if(d.v)village(d.v);else if(d.person)person(d.person);else if(d.themeSet)setTheme(d.themeSet);
   else if(d.fav){const i=favs.indexOf(d.fav);i<0?favs.push(d.fav):favs.splice(i,1);el.classList.toggle('on',i<0);el.setAttribute('aria-pressed',i<0);toast(i<0?'Сақталды':'Таңдаулыдан алынды');try{localStorage.setItem('zg-fav',JSON.stringify(favs))}catch(e){}window.syncFav?.()}
 });

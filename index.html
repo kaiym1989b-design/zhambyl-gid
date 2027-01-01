@@ -265,9 +265,9 @@ a.news{display:block;color:inherit;text-decoration:none}
 .txf label{display:block;font-size:14px;font-weight:600;margin-top:10px}.txf input{display:block;width:100%;margin-top:5px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;font-weight:400}
 .bs{padding:16px}.bs p{font-size:14px;line-height:1.5;margin:4px 0 0}.bs p a{color:inherit;font-weight:600}.bh{display:flex;gap:12px;align-items:center;margin-bottom:6px}.bh i{font-style:normal;font-weight:700;font-size:20px;background:#1B7FA6;color:#fff;border-radius:12px;padding:10px 12px}.bh b{font-size:16px;line-height:1.3}.bh p{color:var(--muted)}
 .bs details{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}.bs summary{cursor:pointer;font-size:14px;font-weight:600;padding:4px 0}.bs ol{margin:8px 0 0;padding-left:28px;font-size:14px;line-height:1.75}
-#home .scroll::after,#profile .scroll::after{content:"Авторы: Бақытұлы Қайым";display:block;text-align:right;font-size:11px;color:var(--muted);opacity:.75;padding:14px 16px 8px}
-:lang(ru) :is(#home,#profile) .scroll::after{content:"Автор: Бакытулы Кайым"}:lang(en) :is(#home,#profile) .scroll::after{content:"Author: Bakytuly Kaiym"}
-.author{position:absolute;right:12px;bottom:calc(6px + env(safe-area-inset-bottom));z-index:3;font-size:11px;color:#fff;opacity:.7;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.sig{display:flex;align-items:center;gap:7px;margin:16px 14px 8px auto;padding:4px;border:0;background:none;font:inherit;font-size:11px;color:var(--muted);opacity:.75;cursor:pointer}.sig:is(:hover,:focus-visible){opacity:1}.sig img{width:30px;height:30px}
+.sig.author{position:absolute;right:8px;bottom:calc(4px + env(safe-area-inset-bottom));z-index:3;margin:0;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+#avt{background:none;box-shadow:none;overflow:visible;width:min(420px,calc(100vw - 40px))}#avt button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}#avt img{display:block;width:100%;height:auto}
 .eghero{display:flex;flex-direction:column;gap:2px;margin:0 0 6px}.eghero .btn{width:100%;text-decoration:none;background:#1F5FB5;color:#fff}.dl h3{font-size:15px;margin:16px 0 8px}#egl .it small{line-height:1.35}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -297,7 +297,7 @@ posthog.register({app:'zhambyl-gid'});
     <div style="height:8px"></div>
     <button class="btn btn-amber" data-go="home" style="max-width:360px">Бастау</button>
   </div>
-  <div class="author">Авторы: Бақытұлы Қайым</div>
+  <button class="sig author" data-sig type="button"><img src="images/avtor-s.webp" width="30" height="30" alt=""><span>Авторы: Бақытұлы Қайым</span></button>
 </section>
 
 <section class="screen" id="home"><div class="scroll">
@@ -312,7 +312,7 @@ posthog.register({app:'zhambyl-gid'});
   <div class="sec"><button class="card vcard" data-go="media"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></span><span><b>Аудан видеолары</b><small>Әкімдік пен әкімнің Instagram, TikTok парақшаларынан</small></span></button></div>
   <div class="sec"><h2>Аудан туралы</h2><div class="grid" id="about"></div></div>
   <div class="sec"><h2>Аудан жаңалықтары</h2><div id="news"></div></div>
-  </div></div><nav class="nav"></nav></section>
+  </div><button class="sig" data-sig type="button"><img src="images/avtor-s.webp" width="30" height="30" alt=""><span>Авторы: Бақытұлы Қайым</span></button></div><nav class="nav"></nav></section>
 
 <section class="screen" id="map">
   <div class="hdr" style="padding-bottom:12px"><h1>Аудан картасы</h1></div>
@@ -361,8 +361,9 @@ posthog.register({app:'zhambyl-gid'});
   <div class="sec"><div class="acc"><div id="acc" class="ph-no-capture"></div>
   <button class="card vcard egc" data-egov><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 21h16M6 21V10M10 21V10M14 21V10M18 21V10M3 10l9-6 9 6z"/></svg></span><span><b>eGov қызметтері</b><small>eGov-қа кіру, анықтама алу, өтініш жіберу</small></span></button></div>
   <h2 style="margin-top:18px">Сақталған орындар</h2><div class="grid" id="flist"></div>
-  <h2 style="margin-top:22px">Дереккөздер</h2><p class="src" id="srcs"></p></div></div><nav class="nav"></nav></section>
+  <h2 style="margin-top:22px">Дереккөздер</h2><p class="src" id="srcs"></p></div><button class="sig" data-sig type="button"><img src="images/avtor-s.webp" width="30" height="30" alt=""><span>Авторы: Бақытұлы Қайым</span></button></div><nav class="nav"></nav></section>
 
+<dialog id="avt" aria-label="Қайым Бақытұлы"><button data-close type="button" aria-label="Жабу"><img src="images/avtor.webp" width="720" height="720" loading="lazy" alt="Қайым Бақытұлы. Программист, вайб кодинг, видеограф, мобилограф. 8 778 530 74 76, 8 706 616 77 15"></button></dialog>
 <dialog id="egov" aria-labelledby="egt"><div class="dl"><div class="sh"><h2 id="egt">eGov-қа кіру</h2><button class="cl" data-close aria-label="Жабу"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <p>Батырманы басқанда eGov-тың өз ресми терезесі ашылады. Кіріп, қызметті сол жерден аласыз.</p>
   <div class="eghero"><a class="btn" id="egin" data-pop target="_blank" rel="noopener">eGov-қа кіру</a></div>
