@@ -46,22 +46,32 @@ let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on
 
 const item=o=>`<button class="card it" data-p="${o.id}">${ic(o.c)}<span><b>${esc(o.n)}</b><small>${esc(o.a)}</small></span></button>`;
 const gis=o=>o.g?(o.g[0]==='g'?`https://2gis.kz/almaty/geo/${o.g.slice(1)}`:`https://2gis.kz/almaty/firm/${o.g}`):`https://2gis.kz/almaty/geo/${o.p[1]}%2C${o.p[0]}`;
-const way=o=>`https://2gis.kz/almaty/directions/points/%7C${o.p[1]}%2C${o.p[0]}`;
+const way=o=>o.ap?gis(o):`https://2gis.kz/almaty/directions/points/%7C${o.p[1]}%2C${o.p[0]}`;
 const in3d=o=>o.p[0]>43.193&&o.p[0]<43.250&&o.p[1]>76.278&&o.p[1]<76.359;
 const firm=o=>o.g&&o.g[0]!=='g';
 const widget=(ids,p,z)=>'https://widgets.2gis.com/widget?type=firmsonmap&options='+encodeURIComponent(JSON.stringify({pos:{lat:p[0],lon:p[1],zoom:z},opt:{city:'almaty'},org:ids.join(',')}));
 const tel=t=>t.length<5?t:t.replace(/^(\+7)(\d{3})(\d{3})(\d\d)(\d\d)$/,'$1 $2 $3 $4 $5');
 
+// Әлеуметтік желілер: тек тексерілген ресми парақшалар
+const SI={ig:'<rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.800 7.200h.01"/>',tt:'<path d="M13 4v11.500a3.500 3.500 0 1 1-3.500-3.500M13 4c.3 2.800 2.200 4.700 5 5"/>',wa:'<path d="M4 20l1.200-4A8 8 0 1 1 8.200 19zM9 9c0 3.500 2.500 6 6 6"/>',web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>'};
+const SU={ig:h=>['https://www.instagram.com/'+h+'/','Instagram'],tt:h=>['https://www.tiktok.com/@'+h,'TikTok'],wa:h=>['https://wa.me/'+h,'WhatsApp'],web:h=>[h,'Ресми сайты']};
+const socs=o=>o.s?`<div class="socs">${o.s.map(([k,h])=>{const [u,l]=SU[k](h);return `<a href="${esc(u)}" target="_blank" rel="noopener">${sv(SI[k])}<span>${l}</span></a>`}).join('')}</div>`:'';
+function feed(o){
+  const x=(o.s||[]).find(a=>a[0]==='ig')||(o.s||[]).find(a=>a[0]==='tt');
+  if(x)return `<h2 class="fh">Суреттері мен видеолары</h2><div class="card vid feed"><iframe data-k="${x[0]}" loading="lazy" allow="encrypted-media" title="${esc(o.n)}: @${esc(x[1])}" src="${x[0]==='ig'?`https://www.instagram.com/${x[1]}/embed/`:`https://www.tiktok.com/embed/@${x[1]}`}"></iframe></div><p class="src">Мекеменің өз парақшасынан ашылады.</p>`;
+  return firm(o)?`<a class="card vcard g2" target="_blank" rel="noopener" href="https://2gis.kz/kk/almaty/gallery/firm/${o.g}"><span class="ic">${sv('<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.500" cy="10" r="1.500"/><path d="M4 18l5-5 4 4 3-3 4 4"/>')}</span><span><b>Сурет пен пікірлер 2GIS-те</b><small>Осы орынның суреттерін, жұмыс уақытын ашу</small></span></a>`:'';
+}
+const fitFeed=()=>$$('.feed iframe').forEach(f=>{f.style.height=(f.dataset.k==='ig'?Math.round(f.clientWidth*2/3)+150:440)+'px'});addEventListener('resize',fitFeed);
 function openPlace(id,push=true){
   const o=by[id];if(!o)return go('home');const f=favs.includes(id),im=o.img||[];
   const near=in3d(o),isLocal=firm(o);
   $('#pbody').innerHTML=`<div class="cover" style="background-color:${CAT[o.c][1]};${im[0]?`background-image:url(${im[0]})`:''}"><button class="back" data-back aria-label="Артқа">${BK}</button><button class="back fav ${f?'on':''}" data-fav="${id}" aria-label="Таңдаулыға сақтау" aria-pressed="${f}">${sv('<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>')}</button>${im[0]?'':ic(o.c)}</div>
   <div class="sec in"><div><h1 class="pl-title">${esc(o.n)}</h1><p class="meta">${CAT[o.c][0]}</p>${o.d?`<p class="desc">${esc(o.d)}</p>`:''}${o.u?`<p class="warn">${esc(o.u)}</p>`:''}
-  <div class="card info"><div>${esc(o.a)}</div>${o.t?`<div>Телефон: <a href="tel:${o.t}">${tel(o.t)}</a></div>`:''}</div>
-  <div class="acts"><a class="btn btn-teal" target="_blank" rel="noopener" href="${way(o)}">Жол салу (2GIS)</a><a class="btn btn-ghost" target="_blank" rel="noopener" href="${gis(o)}">2GIS-те ашу</a>${isLocal?`<a class="btn btn-ghost" target="_blank" rel="noopener" href="https://2gis.kz/kk/almaty/gallery/firm/${o.g}">2GIS суреттері</a>`:''}${near?`<a class="btn btn-ghost" href="${T3}#${id}">3D ауылда көру</a>`:''}<button class="btn btn-amber" data-go="taxi">Такси шақыру</button></div>
-  ${im.length>1?`<div class="gal">${im.slice(1).map(s=>`<img src="${s}" alt="${esc(o.n)}" loading="lazy">`).join('')}</div>`:''}</div>
+  <div class="card info"><div>${esc(o.a)}</div>${o.t?`<div>Телефон: <a href="tel:${o.t}">${tel(o.t)}</a></div>`:isLocal?`<div>Телефоны 2GIS картасында: <button class="lk" onclick="document.querySelector('#place .wid').scrollIntoView({behavior:'smooth',block:'center'})">көру</button></div>`:''}${(o.ts||[]).map(a=>`<div>${a[0]}: <a href="tel:${a[1]}">${tel(a[1])}</a></div>`).join('')}</div>${socs(o)}
+  <div class="acts"><a class="btn btn-teal" target="_blank" rel="noopener" href="${way(o)}">Жол салу (2GIS)</a><a class="btn btn-ghost" target="_blank" rel="noopener" href="${gis(o)}">2GIS-те ашу</a>${isLocal&&(o.s||[]).some(a=>a[0]==='ig'||a[0]==='tt')?`<a class="btn btn-ghost" target="_blank" rel="noopener" href="https://2gis.kz/kk/almaty/gallery/firm/${o.g}">2GIS суреттері</a>`:''}${near?`<a class="btn btn-ghost" href="${T3}#${id}">3D ауылда көру</a>`:''}<button class="btn btn-amber" data-go="taxi">Такси шақыру</button></div>
+  ${im.length>1?`<div class="gal">${im.slice(1).map(s=>`<img src="${s}" alt="${esc(o.n)}" loading="lazy">`).join('')}</div>`:''}${feed(o)}</div>
   <div>${isLocal?`<iframe class="wid" loading="lazy" title="2GIS картасы: ${esc(o.n)}" src="${widget([o.g],o.p,16)}"></iframe>`:`<div class="wid" id="mini"></div>`}</div></div>`;
-  go('place',push);try{history.replaceState(null,'','#p='+id)}catch(e){}
+  go('place',push);fitFeed();try{history.replaceState(null,'','#p='+id)}catch(e){}
   if(!isLocal){const m=L.map('mini',{scrollWheelZoom:false}).setView(o.p,near?16:14);tiles().addTo(m);L.marker(o.p,{icon:pin(o.c),alt:o.n}).addTo(m);setTimeout(()=>m.invalidateSize(),320)}
 }
 const tiles=()=>L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'});
