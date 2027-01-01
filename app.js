@@ -122,10 +122,16 @@ function search(v){
 }
 function village(n){const v=D.vil.find(x=>x[0]===n);if(!v)return;go('map');setMV('osm');setM('all',false);lm.setView([v[1],v[2]],13)}
 function person(id){go('people');const e=$('#'+id);if(e)e.scrollIntoView({block:'start'})}
-const EG=[['https://egov.kz/','eGov.kz порталы','Мемлекеттік қызметтер, анықтамалар'],['https://egov.kz/cms/kk/information/about/mobile_application','eGov Mobile қосымшасы','Телефонға арналған ресми қосымша туралы'],['https://eotinish.kz/','eOtinish: өтініш жіберу','Әкімдікке, мемлекеттік органға ресми өтініш'],['tel:1414','1414 анықтама орталығы','Мемлекеттік қызметтер туралы тегін кеңес']];
-function openEgov(){const I='<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>';
-  $('#egl').innerHTML=EG.map(e=>`<a class="card it" ${e[0].startsWith('tel')?'':'target="_blank" rel="noopener"'} href="${e[0]}">${I}<span><b>${e[1]}</b><small>${e[2]}</small></span></a>`).join('')+(D&&D.places.find(o=>o.n.startsWith('ХҚКО'))?`<button class="card it" data-close data-tson>${I}<span><b>Ұзынағаш ХҚКО (ЦОН)</b><small>Мекенжайы мен картасы</small></span></button>`:'');
-  const t=$('[data-tson]');if(t)t.onclick=()=>openPlace(D.places.find(o=>o.n.startsWith('ХҚКО')).id);$('#egov').showModal()}
+// eGov: порталдың өз беттері ғана ашылады, жеке дерек бұл сайттан өтпейді
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+const EG=[['Жиі керек қызметтер',[['services/presale/EDS','ЭЦҚ алу','Электрондық қолтаңбаны қашықтан алу'],['services/presale/P1001','Соттылық туралы анықтама','Тегін, электрондық түрде'],['services/presale/P3061','Мүлік туралы анықтама','Жылжымайтын мүліктің бар-жоғы туралы'],['services/presale/BMG','Телефон нөмірін тіркеу','Мобильді азаматтар базасына қосылу']]],
+ ['Басқа мүмкіндіктер',[['','Барлық қызмет','eGov.kz порталының басты беті'],[IOS?'https://apps.apple.com/kz/app/egov-mobile/id1476128386':'https://play.google.com/store/apps/details?id=kz.mobile.mgov','eGov Mobile қосымшасы','Телефонға арналған ресми қосымша'],['https://eotinish.kz/','eOtinish: өтініш жіберу','Әкімдікке, мемлекеттік органға ресми өтініш'],['tel:1414','1414 анықтама орталығы','Мемлекеттік қызметтер туралы тегін кеңес']]]];
+function openEgov(){const I='<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>',lg=document.documentElement.lang,U=u=>/^(https|tel):/.test(u)?u:`https://egov.kz/${['ru','en'].includes(lg)?lg:'kk'}/${u}`,tson=D&&D.places.find(o=>o.n.startsWith('ХҚКО'));
+  $('#egin').href=U('identity/main');
+  $('#egl').innerHTML=EG.map(([h,a])=>`<h3>${h}</h3>`+a.map(e=>{const u=U(e[0]);return`<a class="card it" ${u.startsWith('tel')?'':'target="_blank" rel="noopener"'} ${u.includes('egov.kz')?'data-pop':''} href="${u}">${I}<span><b>${e[1]}</b><small>${e[2]}</small></span></a>`}).join('')).join('')+(tson?`<button class="card it" data-close data-tson>${I}<span><b>Ұзынағаш ХҚКО (ЦОН)</b><small>Мекенжайы мен картасы</small></span></button>`:'');
+  const t=$('[data-tson]');if(t)t.onclick=()=>openPlace(tson.id);$('#egov').showModal()}
+// Компьютерде eGov бөлек терезе болып ашылады, телефонда жаңа бетте
+document.addEventListener('click',e=>{const a=e.target.closest('[data-pop]');if(!a||!matchMedia('(min-width:900px) and (pointer:fine)').matches)return;e.preventDefault();open(a.href,'_blank',`noopener,popup,width=1000,height=760,left=${Math.max(0,screenX+(outerWidth-1000)/2)},top=${Math.max(0,screenY+40)}`)});
 function setTheme(t){document.documentElement.dataset.theme=t;$$('[data-theme-set]').forEach(b=>b.classList.toggle('on',b.dataset.themeSet===t));$('meta[name=theme-color]').content=t==='dark'?'#081419':'#0F3D4C';try{localStorage.setItem('zg-theme',t)}catch(e){}}
 function route(h,push){h=decodeURIComponent(h.slice(1));if(h.startsWith('p='))openPlace(h.slice(2),push);else if(h&&$('#'+CSS.escape(h))?.classList.contains('screen')&&h!=='place')go(h,push);else if(h)go('home',push)}
 

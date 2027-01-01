@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="images/logo-apple.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="description" content="Жамбыл ауданының (Алматы облысы) картасы: тарихи орындар, кесенелер, музейлер, мемлекеттік мекемелер, кафелер мен такси.">
-<meta name="author" content="Қайым Бақытұлы">
+<meta name="author" content="Бақытұлы Қайым">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
@@ -265,9 +265,10 @@ a.news{display:block;color:inherit;text-decoration:none}
 .txf label{display:block;font-size:14px;font-weight:600;margin-top:10px}.txf input{display:block;width:100%;margin-top:5px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;font-weight:400}
 .bs{padding:16px}.bs p{font-size:14px;line-height:1.5;margin:4px 0 0}.bs p a{color:inherit;font-weight:600}.bh{display:flex;gap:12px;align-items:center;margin-bottom:6px}.bh i{font-style:normal;font-weight:700;font-size:20px;background:#1B7FA6;color:#fff;border-radius:12px;padding:10px 12px}.bh b{font-size:16px;line-height:1.3}.bh p{color:var(--muted)}
 .bs details{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}.bs summary{cursor:pointer;font-size:14px;font-weight:600;padding:4px 0}.bs ol{margin:8px 0 0;padding-left:28px;font-size:14px;line-height:1.75}
-.scroll::after{content:"Авторы: Қайым Бақытұлы";display:block;text-align:center;font-size:13px;color:var(--muted);padding:18px 16px 22px}
-:lang(ru) .scroll::after{content:"Автор: Кайым Бакытулы"}:lang(en) .scroll::after{content:"Author: Kaiym Bakytuly"}
-.author{position:absolute;right:16px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:3;font-size:13px;color:#fff;background:rgba(8,20,25,.55);padding:4px 10px;border-radius:10px}
+#home .scroll::after,#profile .scroll::after{content:"Авторы: Бақытұлы Қайым";display:block;text-align:right;font-size:11px;color:var(--muted);opacity:.75;padding:14px 16px 8px}
+:lang(ru) :is(#home,#profile) .scroll::after{content:"Автор: Бакытулы Кайым"}:lang(en) :is(#home,#profile) .scroll::after{content:"Author: Bakytuly Kaiym"}
+.author{position:absolute;right:12px;bottom:calc(6px + env(safe-area-inset-bottom));z-index:3;font-size:11px;color:#fff;opacity:.7;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.eghero{display:flex;flex-direction:column;gap:2px;margin:0 0 6px}.eghero .btn{width:100%;text-decoration:none;background:#1F5FB5;color:#fff}.dl h3{font-size:15px;margin:16px 0 8px}#egl .it small{line-height:1.35}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <!-- PostHog аналитика -->
@@ -296,7 +297,7 @@ posthog.register({app:'zhambyl-gid'});
     <div style="height:8px"></div>
     <button class="btn btn-amber" data-go="home" style="max-width:360px">Бастау</button>
   </div>
-  <div class="author">Авторы: Қайым Бақытұлы</div>
+  <div class="author">Авторы: Бақытұлы Қайым</div>
 </section>
 
 <section class="screen" id="home"><div class="scroll">
@@ -305,6 +306,7 @@ posthog.register({app:'zhambyl-gid'});
   <div class="sec" id="results"></div>
   <div id="homebody">
   <div class="sec"><a class="hero3" href="https://uzynagash-3d.vercel.app/"><div><b>Ұзынағаш 3D</b><span>Ауылды үстінен ұшып қараңыз: мектептер, базарлар, мекемелер</span></div></a></div>
+  <div class="sec"><button class="card vcard egc" data-egov><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 21h16M6 21V10M10 21V10M14 21V10M18 21V10M3 10l9-6 9 6z"/></svg></span><span><b>eGov қызметтері</b><small>eGov-қа кіру, анықтама алу, өтініш жіберу</small></span></button></div>
   <div class="sec"><h2>Не іздейсіз?</h2><div class="tiles" id="tiles"></div></div>
   <div class="sec"><h2>Көруге тұрарлық жерлер</h2><div class="places" id="top"></div></div>
   <div class="sec"><button class="card vcard" data-go="media"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></span><span><b>Аудан видеолары</b><small>Әкімдік пен әкімнің Instagram, TikTok парақшаларынан</small></span></button></div>
@@ -357,13 +359,14 @@ posthog.register({app:'zhambyl-gid'});
 <section class="screen" id="profile"><div class="scroll">
   <div class="hdr bk"><button class="back" data-back aria-label="Артқа"></button><h1>Жеке кабинет</h1></div>
   <div class="sec"><div class="acc"><div id="acc" class="ph-no-capture"></div>
-  <button class="card vcard egc" data-egov><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 21h16M6 21V10M10 21V10M14 21V10M18 21V10M3 10l9-6 9 6z"/></svg></span><span><b>eGov қызметтері</b><small>Мемлекеттік қызметтер мен eGov арқылы кіру</small></span></button></div>
+  <button class="card vcard egc" data-egov><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 21h16M6 21V10M10 21V10M14 21V10M18 21V10M3 10l9-6 9 6z"/></svg></span><span><b>eGov қызметтері</b><small>eGov-қа кіру, анықтама алу, өтініш жіберу</small></span></button></div>
   <h2 style="margin-top:18px">Сақталған орындар</h2><div class="grid" id="flist"></div>
   <h2 style="margin-top:22px">Дереккөздер</h2><p class="src" id="srcs"></p></div></div><nav class="nav"></nav></section>
 
-<dialog id="egov" aria-labelledby="egt"><div class="dl"><div class="sh"><h2 id="egt">eGov-қа қосылу</h2><button class="cl" data-close aria-label="Жабу"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <p>eGov арқылы кіру әзірге қосылмаған. Ол үшін мемлекеттік оператормен ресми келісім керек. Қазір қызметтерді порталдың өзінен ашыңыз:</p>
-  <div id="egl"></div><p class="warn">Қауіпсіздік: ЖСН-ді, ЭЦҚ мен eGov құпиясөзін бұл сайтқа жазбаңыз. Біз оларды ешқашан сұрамаймыз.</p></div></dialog>
+<dialog id="egov" aria-labelledby="egt"><div class="dl"><div class="sh"><h2 id="egt">eGov-қа кіру</h2><button class="cl" data-close aria-label="Жабу"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p>Батырманы басқанда eGov-тың өз ресми терезесі ашылады. Кіріп, қызметті сол жерден аласыз.</p>
+  <div class="eghero"><a class="btn" id="egin" data-pop target="_blank" rel="noopener">eGov-қа кіру</a></div>
+  <div id="egl"></div><p class="warn">ЖСН мен құпиясөзді тек мекенжайы egov.kz болып тұрған терезеге жазыңыз. Жамбыл гид оларды сұрамайды және көрмейді.</p></div></dialog>
 <dialog id="deld" aria-labelledby="det"><div class="dl"><h2 id="det" style="margin-bottom:10px">Аккаунтты өшіру</h2><p>Аккаунт пен оның деректері біржола өшіріледі. Жалғастырасыз ба?</p><div class="two"><button class="btn btn-ghost" data-close>Жоқ, қалдыру</button><button class="btn btn-teal" id="dely">Иә, өшіру</button></div></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 </div>
