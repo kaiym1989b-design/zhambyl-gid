@@ -261,6 +261,10 @@ a.news{display:block;color:inherit;text-decoration:none}
   .sp-content{width:50%;margin:0;align-items:flex-start;text-align:left;padding:0 24px 0 max(48px,7vw)}
 }
 @media(min-width:700px) and (max-height:560px){.nav .lg{display:none}.nav{padding-top:6px;gap:0}.nav button,.nav a{padding:8px 4px}.hdr{padding-top:14px;padding-bottom:12px}.cover,.hero3{height:200px}.logo{width:64px;height:64px}.logo svg{width:40px;height:40px}.brand{font-size:32px}.sp-content{margin-top:12px;gap:8px}}
+.txf{padding:16px;margin-bottom:14px}.txf p{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 10px}.txf>b{display:block;font-size:18px;margin-bottom:4px}
+.txf label{display:block;font-size:14px;font-weight:600;margin-top:10px}.txf input{display:block;width:100%;margin-top:5px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;font-weight:400}
+.bs{padding:16px}.bs p{font-size:14px;line-height:1.5;margin:4px 0 0}.bs p a{color:inherit;font-weight:600}.bh{display:flex;gap:12px;align-items:center;margin-bottom:6px}.bh i{font-style:normal;font-weight:700;font-size:20px;background:#1B7FA6;color:#fff;border-radius:12px;padding:10px 12px}.bh b{font-size:16px;line-height:1.3}.bh p{color:var(--muted)}
+.bs details{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}.bs summary{cursor:pointer;font-size:14px;font-weight:600;padding:4px 0}.bs ol{margin:8px 0 0;padding-left:28px;font-size:14px;line-height:1.75}
 .scroll::after{content:"Авторы: Қайым Бақытұлы";display:block;text-align:center;font-size:13px;color:var(--muted);padding:18px 16px 22px}
 :lang(ru) .scroll::after{content:"Автор: Кайым Бакытулы"}:lang(en) .scroll::after{content:"Author: Kaiym Bakytuly"}
 .author{position:absolute;right:16px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:3;font-size:13px;color:#fff;background:rgba(8,20,25,.55);padding:4px 10px;border-radius:10px}
@@ -334,9 +338,15 @@ posthog.register({app:'zhambyl-gid'});
   <div class="hdr bk"><button class="back" data-back aria-label="Артқа"></button><h1>Қорғаудағы ескерткіштер</h1></div>
   <div class="sec" id="mlist"></div></div><nav class="nav"></nav></section>
 
+<section class="screen" id="bus"><div class="scroll">
+  <div class="hdr bk"><button class="back" data-back aria-label="Артқа"></button><h1>Автобустар</h1></div>
+  <div class="sec"><div class="card txf ony"><b>Оңай картасы</b><p>Автобустың қазір қай жерде келе жатқаны мен аялдамаға қашан жететіні Оңай қосымшасында көрінеді. Картаны да сол жерден толтыруға болады.</p><div class="acts"><a class="btn btn-amber" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=kz.onay">Оңай қосымшасы</a><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://onay.kz/">onay.kz сайты</a><a class="btn btn-ghost" href="tel:+77273970191">Оңай: +7 727 397 01 91</a></div></div>
+  <div class="grid" id="blist"></div><p class="src" style="padding-top:14px">Жүру уақыты Алматы әкімдігінің маршрут ашылғандағы хабарламаларынан (2023–2024) алынды, өзгеруі мүмкін. Соңғы автобус көрсетілген уақыттан ертерек шығады. Аялдамалар: 2GIS.</p>
+  <button class="card it" data-p="avtovokzal"><span><b>Ауыл арасындағы автобустар</b><small>Кестесі ашық жарияланбаған, Ұзынағаш автовокзалынан сұраңыз</small></span></button></div></div><nav class="nav"></nav></section>
+
 <section class="screen" id="taxi"><div class="scroll">
   <div class="hdr bk"><button class="back" data-back aria-label="Артқа"></button><h1>Такси шақыру</h1></div>
-  <div class="sec"><div class="grid" id="tlist"></div><p class="src" style="padding-top:14px">Нөмірлер ашық анықтамалықтардан алынды. Диспетчер ауысса, нөмір де өзгеруі мүмкін.</p></div></div><nav class="nav"></nav></section>
+  <div class="sec"><div class="card txf"><p>Қайдан, қайда баратыныңызды жазып, төменнен таксопаркті таңдаңыз. Мекенжайыңыз жазылған хабарлама дайын тұрады.</p><label>Қайдан<input id="txa" class="ph-no-capture" autocomplete="street-address" placeholder="Көше, үй нөмірі"></label><label>Қайда<input id="txb" class="ph-no-capture" autocomplete="off" placeholder="Баратын жеріңіз"></label></div><div class="grid" id="tlist"></div><p class="src" style="padding-top:14px">Нөмірлер ашық анықтамалықтардан алынды. Диспетчер ауысса, нөмір де өзгеруі мүмкін.</p></div></div><nav class="nav"></nav></section>
 
 <section class="screen" id="media"><div class="scroll">
   <div class="hdr bk"><button class="back" data-back aria-label="Артқа"></button><h1>Аудан видеолары</h1></div>

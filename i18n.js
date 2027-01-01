@@ -5,6 +5,7 @@ if(!['kk','ru','en'].includes(LANG))LANG='kk';
 document.documentElement.lang=LANG;
 const LI=LANG==='ru'?0:1;
 const RULES=[
+  [/^2GIS-тегі бағасы ([\d,]+) \((\d+) баға\)\.$/,m=>LI?`Rated ${m[1].replace(',','.')} on 2GIS (${m[2]} ratings).`:`Оценка в 2ГИС ${m[1]} (оценок: ${m[2]}).`],
   [/^(.+): (\d+) орын$/,m=>LI?`${tr(m[1])}: ${m[2]} places`:`${tr(m[1])}: мест ${m[2]}`],
   [/^([XVI]+) ғасыр$/,m=>LI?({XVIII:'18th',XIX:'19th',XX:'20th'}[m[1]]||m[1])+' century':`${m[1]} век`],
   [/^(.+) округі$/,m=>LI?`${tr(m[1])} rural district`:`Округ ${tr(m[1])}`],

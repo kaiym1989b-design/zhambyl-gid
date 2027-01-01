@@ -13,23 +13,28 @@ const CAT={
  meshit:['Мешіт','#16808C','<path d="M5 21v-8c0-3 7-4 7-8 0 4 7 5 7 8v8zM10 21v-4a2 2 0 0 1 4 0v4"/>'],
  qyzmet:['Төлем, байланыс','#5A6B2E','<path d="M3 7h18v11H3zM3 11h18M7 15h3"/>'],
  sport:['Спорт','#34679A','<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c5 5 5 11 0 16M12 4c-5 5-5 11 0 16"/>'],
+ bank:['Банк','#0E6E62','<path d="M4 20h16M5 17h14M7 17v-6M12 17v-6M17 17v-6M4 9l8-5 8 5z"/>'],
+ dari:['Дәріхана','#C23B6A','<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>'],
+ vet:['Мал дәріханасы','#7A5A1E','<path d="M8 13c0-2 2-3.500 4-3.500s4 1.500 4 3.500 1.500 2.500 1.500 4.500S15.500 20 12 18.500C8.500 20 6.500 19.500 6.500 17.500S8 15 8 13zM5 10v1M9.500 5v1.500M14.500 5v1.500M19 10v1"/>'],
+ zan:['Нотариус','#3D4F8F','<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h4"/>'],
+ uialy:['Ұялы байланыс','#8A6A00','<rect x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 18h2"/>'],
  tabigat:['Табиғат','#3F7A34','<path d="M3 20l6-11 4 6 3-4 5 9z"/>']};
 const ic=(c,k='ic')=>`<span class="${k}" style="background:${CAT[c][1]}"><svg viewBox="0 0 24 24" aria-hidden="true">${CAT[c][2]}</svg></span>`;
 const NI={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',services:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',people:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',d3:'<path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/>'};
 const sv=p=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 NI.media='<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>';NI.taxi='<path d="M4 17v-4l2-6h12l2 6v4zM4 13h16M7 17v2M17 17v2M10 4h4v3h-4z"/>';NI.profile='<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="10" r="3"/><path d="M6 19c1-3 3.500-4.500 6-4.500s5 1.500 6 4.500"/>';
-const LG='<img src="images/logo-96.png" width="48" height="48" alt="">';
+NI.bus='<rect x="4" y="4" width="16" height="14" rx="3"/><path d="M4 12h16M7.500 18v2M16.500 18v2M8 15h.01M16 15h.01"/>';const LG='<img src="images/logo-96.png" width="48" height="48" alt="">';
 const nb=(k,l,x='')=>`<button${x} data-go="${k}">${sv(NI[k])}${l}</button>`;
-$$('.nav').forEach(n=>n.innerHTML=`<div class="lg"><i>${LG}</i><span>Жамбыл гид</span></div>`+[['home','Басты'],['map','Карта'],['services','Орындар'],['people','Тұлғалар']].map(a=>nb(...a)).join('')+`<a href="${T3}">${sv(NI.d3)}3D ауыл</a><hr class="xt">`+[['media','Видеолар'],['taxi','Такси'],['profile','Жеке кабинет']].map(a=>nb(...a,' class="xt"')).join(''));
+$$('.nav').forEach(n=>n.innerHTML=`<div class="lg"><i>${LG}</i><span>Жамбыл гид</span></div>`+[['home','Басты'],['map','Карта'],['services','Орындар'],['people','Тұлғалар']].map(a=>nb(...a)).join('')+`<a href="${T3}">${sv(NI.d3)}3D ауыл</a><hr class="xt">`+[['bus','Автобус'],['taxi','Такси'],['media','Видеолар'],['profile','Жеке кабинет']].map(a=>nb(...a,' class="xt"')).join(''));
 const BK=sv('<path d="m15 18-6-6 6-6"/>');$$('.back').forEach(b=>b.innerHTML=BK);
 
 let D,by={},cat='tarih',mcat='all',cur='home',lm,layer,vlay,gpage=0;const hist=[];
 let favs=[];try{favs=JSON.parse(localStorage.getItem('zg-fav')||'[]')}catch(e){}
-const TAB={place:'services',districts:'home',monuments:'home',taxi:'home',profile:'home',media:'home'};
+const TAB={place:'services',districts:'home',monuments:'home',taxi:'home',bus:'home',profile:'home',media:'home'};
 function go(id,push=true){
   if(!$('#'+id))return;if(push&&cur!==id&&cur!=='splash')hist.push(location.hash);cur=id;$('#topbar').classList.toggle('sp',id==='splash');
   $$('.screen').forEach(s=>{s.classList.toggle('on',s.id===id);s.inert=s.id!==id});
-  $$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id||(b.dataset.go===TAB[id]&&!(innerWidth>=1100&&['media','taxi','profile'].includes(id)))));
+  $$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id||(b.dataset.go===TAB[id]&&!(innerWidth>=1100&&['media','bus','taxi','profile'].includes(id)))));
   const sc=$('#'+id+' .scroll');if(sc)sc.scrollTop=0;
   if(id!=='place')try{history.replaceState(null,'','#'+id)}catch(e){}
   if(id==='map')openMap();if(id==='profile')drawFav();if(id==='media')drawVids();
@@ -41,6 +46,9 @@ let vd=false;function drawVids(){if(vd)return;vd=true; // видеолар бе�
   $('#tts').innerHTML='<div class="card vid tt"><iframe loading="lazy" allowfullscreen allow="encrypted-media" title="Жамбыл ауданы әкімдігінің TikTok парақшасы" src="https://www.tiktok.com/embed/@zhambyl_audany_akimat"></iframe></div>';
   $('#soc').innerHTML=SOC.map(s=>`<a class="card news" target="_blank" rel="noopener" href="${s[2]}"><small>${s[0]}</small><p>${s[1]}</p></a>`).join('');
 }
+// Такси: мекенжай жазылған хабарлама дайындалады, оны адам өзі жібереді
+function taxiLinks(){const a=$('#txa').value.trim(),b=$('#txb').value.trim(),m='Сәлеметсіз бе! Маған такси керек еді.\nҚайдан: '+(a||'...')+'\nҚайда: '+(b||'...');
+  $$('[data-tx]').forEach(e=>{const t=D.taxi[e.dataset.tx];e.href=t.w?`https://wa.me/${t.t.slice(1)}?text=${encodeURIComponent(m)}`:`sms:${t.t}?body=${encodeURIComponent(m)}`})}
 function back(){const h=hist.pop();route(h&&h!==location.hash?h:'#home',false)}
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
 
@@ -67,8 +75,8 @@ function openPlace(id,push=true){
   const near=in3d(o),isLocal=firm(o);
   $('#pbody').innerHTML=`<div class="cover" style="background-color:${CAT[o.c][1]};${im[0]?`background-image:url(${im[0]})`:''}"><button class="back" data-back aria-label="Артқа">${BK}</button><button class="back fav ${f?'on':''}" data-fav="${id}" aria-label="Таңдаулыға сақтау" aria-pressed="${f}">${sv('<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>')}</button>${im[0]?'':ic(o.c)}</div>
   <div class="sec in"><div><h1 class="pl-title">${esc(o.n)}</h1><p class="meta">${CAT[o.c][0]}</p>${o.d?`<p class="desc">${esc(o.d)}</p>`:''}${o.u?`<p class="warn">${esc(o.u)}</p>`:''}
-  <div class="card info"><div>${esc(o.a)}</div>${o.t?`<div>Телефон: <a href="tel:${o.t}">${tel(o.t)}</a></div>`:isLocal?`<div>Телефоны 2GIS картасында: <button class="lk" onclick="document.querySelector('#place .wid').scrollIntoView({behavior:'smooth',block:'center'})">көру</button></div>`:''}${(o.ts||[]).map(a=>`<div>${a[0]}: <a href="tel:${a[1]}">${tel(a[1])}</a></div>`).join('')}</div>${socs(o)}
-  <div class="acts"><a class="btn btn-teal" target="_blank" rel="noopener" href="${way(o)}">Жол салу (2GIS)</a><a class="btn btn-ghost" target="_blank" rel="noopener" href="${gis(o)}">2GIS-те ашу</a>${isLocal&&(o.s||[]).some(a=>a[0]==='ig'||a[0]==='tt')?`<a class="btn btn-ghost" target="_blank" rel="noopener" href="https://2gis.kz/kk/almaty/gallery/firm/${o.g}">2GIS суреттері</a>`:''}${near?`<a class="btn btn-ghost" href="${T3}#${id}">3D ауылда көру</a>`:''}<button class="btn btn-amber" data-go="taxi">Такси шақыру</button></div>
+  <div class="card info"><div>${esc(o.a)}</div>${o.t?`<div>Телефон: <a href="tel:${o.t}">${tel(o.t)}</a></div>`:isLocal?`<div>Телефоны 2GIS картасында: <button class="lk" onclick="document.querySelector('#place .wid').scrollIntoView({behavior:'smooth',block:'center'})">көру</button></div>`:''}${(o.ts||[]).map(a=>`<div>${tr(a[0])}: <a href="tel:${a[1]}">${tel(a[1])}</a></div>`).join('')}</div>${socs(o)}
+  <div class="acts"><a class="btn btn-teal" target="_blank" rel="noopener" href="${way(o)}">Жол салу (2GIS)</a><a class="btn btn-ghost" target="_blank" rel="noopener" href="${gis(o)}">2GIS-те ашу</a>${isLocal&&(o.s||[]).some(a=>a[0]==='ig'||a[0]==='tt')?`<a class="btn btn-ghost" target="_blank" rel="noopener" href="https://2gis.kz/kk/almaty/gallery/firm/${o.g}">2GIS суреттері</a>`:''}${near?`<a class="btn btn-ghost" href="${T3}#${id}">3D ауылда көру</a>`:''}<button class="btn btn-amber" data-go="taxi" data-to="${esc(tr(o.n)+', '+o.a)}">Такси шақыру</button></div>
   ${im.length>1?`<div class="gal">${im.slice(1).map(s=>`<img src="${s}" alt="${esc(o.n)}" loading="lazy">`).join('')}</div>`:''}${feed(o)}</div>
   <div>${isLocal?`<iframe class="wid" loading="lazy" title="2GIS картасы: ${esc(o.n)}" src="${widget([o.g],o.p,16)}"></iframe>`:`<div class="wid" id="mini"></div>`}</div></div>`;
   go('place',push);fitFeed();try{history.replaceState(null,'','#p='+id)}catch(e){}
@@ -121,7 +129,7 @@ function route(h,push){h=decodeURIComponent(h.slice(1));if(h.startsWith('p='))op
 
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-go],[data-p],[data-c],[data-mc],[data-mv],[data-gp],[data-fav],[data-back],[data-theme-set],[data-v],[data-person],[data-cat],[data-theme-tog],[data-egov],[data-close]');if(!el)return;const d=el.dataset;
-  if('back'in d)back();else if('themeTog'in d)setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');else if('egov'in d)openEgov();else if('close'in d)el.closest('dialog').close();else if(d.go)go(d.go);else if(d.p)openPlace(d.p);else if(d.cat){setCat(d.cat);go('services')}else if(d.c)setCat(d.c);else if(d.mc)setM(d.mc);else if(d.mv)setMV(d.mv);
+  if('back'in d)back();else if('themeTog'in d)setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');else if('egov'in d)openEgov();else if('close'in d)el.closest('dialog').close();else if(d.go){if(d.to){$('#txb').value=d.to;taxiLinks()}go(d.go)}else if(d.p)openPlace(d.p);else if(d.cat){setCat(d.cat);go('services')}else if(d.c)setCat(d.c);else if(d.mc)setM(d.mc);else if(d.mv)setMV(d.mv);
   else if('gp'in d){gpage++;drawGis()}else if(d.v)village(d.v);else if(d.person)person(d.person);else if(d.themeSet)setTheme(d.themeSet);
   else if(d.fav){const i=favs.indexOf(d.fav);i<0?favs.push(d.fav):favs.splice(i,1);el.classList.toggle('on',i<0);el.setAttribute('aria-pressed',i<0);toast(i<0?'Сақталды':'Таңдаулыдан алынды');try{localStorage.setItem('zg-fav',JSON.stringify(favs))}catch(e){}window.syncFav?.()}
 });
@@ -129,7 +137,7 @@ let saved='light';try{saved=localStorage.getItem('zg-theme')||'light'}catch(e){}
 $$('.screen').forEach(s=>s.inert=s.id!=='splash');
 
 Promise.all([fetch('data.json').then(r=>r.json()),I18N]).then(([d])=>{D=d;d.places.forEach(o=>by[o.id]=o);const K=Object.keys(CAT);
-  $('#tiles').innerHTML=K.map(c=>`<button class="card tile" data-cat="${c}">${ic(c)}${CAT[c][0]}</button>`).join('')+`<button class="card tile" data-go="taxi"><span class="ic" style="background:#D99A12"><svg viewBox="0 0 24 24"><path d="M4 17v-4l2-6h12l2 6v4zM4 13h16M7 17v2M17 17v2M10 4h4v3h-4z"/></svg></span>Такси</button><button class="card tile" data-go="profile"><span class="ic" style="background:#6B7C82"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg></span>Жеке кабинет</button>`;
+  $('#tiles').innerHTML=K.map(c=>`<button class="card tile" data-cat="${c}">${ic(c)}${CAT[c][0]}</button>`).join('')+`<button class="card tile" data-go="bus"><span class="ic" style="background:#1B7FA6"><svg viewBox="0 0 24 24">${NI.bus}</svg></span>Автобус</button><button class="card tile" data-go="taxi"><span class="ic" style="background:#D99A12"><svg viewBox="0 0 24 24"><path d="M4 17v-4l2-6h12l2 6v4zM4 13h16M7 17v2M17 17v2M10 4h4v3h-4z"/></svg></span>Такси</button><button class="card tile" data-go="profile"><span class="ic" style="background:#6B7C82"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg></span>Жеке кабинет</button>`;
   $('#top').innerHTML=['tanbaly','zh','su','memorial_saurik','k_nauryzbai','ungirtas'].map(i=>{const o=by[i],m=o.img;return`<button class="card place" data-p="${i}">${m?`<img src="${m[0]}" alt="" loading="lazy">`:`<div class="ph" style="background:${CAT[o.c][1]}">${ic(o.c)}</div>`}<span>${esc(o.n)}</span></button>`}).join('');
   $('#about').innerHTML=`<button class="card it" data-go="districts"><img class="ic" src="images/uzynagash.jpg" alt=""><span><b>24 ауылдық округ</b><small>61 ауыл, 163 мың тұрғын (2021)</small></span></button><button class="card it" data-go="monuments"><img class="ic" src="images/tanbaly.jpg" alt=""><span><b>Қорғаудағы ескерткіштер</b><small>Кесенелер, қорғандар, ежелгі қалашық</small></span></button><button class="card it" data-go="people"><img class="ic" src="images/p-zhambyl.jpg" alt=""><span><b>Ұлы тұлғалар</b><small>${d.people.length} ақын, батыр, өнер адамы</small></span></button>`;
   $('#news').innerHTML='<div class="grid">'+d.news.map(n=>`<a class="card news" target="_blank" rel="noopener" href="${n[2]}"><small>${tr(n[0])}, ${n[3]}</small><p>${esc(n[1])}</p></a>`).join('')+'</div>';
@@ -138,7 +146,9 @@ Promise.all([fetch('data.json').then(r=>r.json()),I18N]).then(([d])=>{D=d;d.plac
   $('#plist').innerHTML=d.people.map(p=>`<article class="card per" id="${p.id}"><div class="top">${p.img?`<img class="av" src="${p.img}" alt="${esc(p.n)}" loading="lazy">`:`<div class="av" aria-hidden="true">${tr(p.n)[0]}</div>`}<div><h3>${esc(p.n)}</h3><small>${p.y}<br>${esc(p.r)}</small></div></div><p>${esc(p.d)}</p>${p.cr?`<p class="cr">${esc(p.cr)}</p>`:''}${p.g||p.m?`<div class="lk">${p.g?`<button data-p="${p.g}">Зираты қайда?</button>`:''}${p.m?`<button data-p="${p.m}">${({madeniet:'Музейі',tarih:'Ескерткіші',mektep:'Атындағы мектеп'})[by[p.m].c]}</button>`:''}</div>`:''}</article>`).join('');
   $('#dlist').innerHTML=d.okr.map(o=>`<${o[2]?`button data-v="${esc(o[2])}"`:'div'} class="card it"><span><b>${o[0]} округі</b><small>${o[1].toLocaleString('ru')} адам</small></span></${o[2]?'button':'div'}>`).join('');
   $('#mlist').innerHTML='<p class="cnt">Алматы облысының жергілікті маңызы бар ескерткіштер тізімі бойынша, ауылдарға топтап берілді.</p>'+d.mon.map(g=>`<h2 style="margin-top:14px">${g[0]}</h2><div class="grid">${g[1].map(m=>`<${m[2]?`button data-p="${m[2]}"`:'div'} class="card it"><span><b>${esc(m[0])}</b><small>${esc(m[1])}</small></span></${m[2]?'button':'div'}>`).join('')}</div>`).join('');
-  $('#tlist').innerHTML=d.taxi.map(t=>`<div class="card tx"><b>${esc(t.n)}</b><p>${esc(t.s)}</p><div class="num">${tel(t.t)}</div><div class="acts"><a class="btn btn-amber" href="tel:${t.t}">Қоңырау шалу</a>${t.w?`<a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/${t.t.slice(1)}?text=${encodeURIComponent('Сәлеметсіз бе! Маған такси керек еді. Мекенжайым: ')}">WhatsApp</a>`:''}</div><small>Дереккөз: <a href="${t.src}" target="_blank" rel="noopener">${t.sn}</a></small></div>`).join('');
+  $('#tlist').innerHTML=d.taxi.map((t,k)=>`<div class="card tx"><b>${esc(t.n)}</b><p>${esc(t.s)}</p><div class="num">${tel(t.t)}</div><div class="acts"><a class="btn btn-amber" href="tel:${t.t}">Қоңырау шалу</a><a class="btn btn-ghost" data-tx="${k}" ${t.w?'target="_blank" rel="noopener"':''}>${t.w?'WhatsApp-қа жіберу':'SMS жіберу'}</a></div><small>Дереккөз: <a href="${t.src}" target="_blank" rel="noopener">${t.sn}</a></small></div>`).join('');
+  $('#txa').oninput=$('#txb').oninput=taxiLinks;taxiLinks();
+  $('#blist').innerHTML=d.bus.map(b=>`<article class="card bs"><div class="bh"><i>${b.n}</i><div><b>${tr(b.a)} — ${tr(b.b)}</b><p>${tr("Жүру уақыты")}: ${b.h}</p></div></div>${b.i?`<p>${b.i}</p>`:''}${b.f?`<p>${b.f}</p>`:''}<p>${tr('Тасымалдаушы')}: ${tr(b.c)}</p><p>${tr(b.web?'Компания телефоны':'Компанияның ашық нөмірі табылмады, көлік диспетчері')}: <a href="tel:${b.t}">${tel(b.t)}</a></p><div class="acts"><a class="btn btn-amber" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=kz.onay">Оңайдан автобусты көру</a><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://2gis.kz/almaty/route/${b.g}">Бағыты картада</a></div>${b.go?[['go',b.b],['bk',b.a]].map(([k,to])=>`<details><summary>${tr('Аялдамалар')}: → ${tr(to)}</summary><ol>${b[k].map(x=>`<li>${x}</li>`).join('')}</ol></details>`).join(''):''}</article>`).join('');
   $('#srcs').innerHTML='Мекенжайлар: 2GIS, Google Maps, OpenStreetMap. Ауылдар мен халық саны: Уикипедия, Wikidata. Ескерткіштер: облыстың мемлекеттік тізімі.<br>'+tr('Суреттер:')+' '+d.cred.map(c=>`${tr(c[0])} — ${c[1]}`).join('; ')+'. '+tr('Музей суреттері автордың өз қорынан.');
   setCat('tarih');$('#q').oninput=e=>search(e.target.value);route(location.hash,false);
 }).catch(()=>toast('Деректер ашылмады. Бетті жаңартып көріңіз.'));
